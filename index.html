@@ -445,6 +445,53 @@
     .online-pairing p { color:var(--muted); font-size:12px; line-height:1.55; margin:8px 0; }
     .online-uid { display:block; font-size:12px; overflow-wrap:anywhere; user-select:all; margin:12px auto; color:var(--gold); }
     .online-pairing[hidden],.ttt-board[hidden],#sheetBody button[hidden] { display:none !important; }
+    /* НАШ ЧАТ — кнопка на главной, цвета переписки, шифрование в JS ниже */
+    .chat-home { margin:16px auto 28px; display:flex; align-items:center; justify-content:center; gap:9px; width:min(100%,520px); min-height:58px; border-radius:18px; }
+    .chat-badge { border-radius:14px; padding:2px 8px; background:#eeb7c6; color:#351c31; font-size:12px; box-shadow:0 0 15px #eeb7c688; line-height:1.5; }
+    .private-chat { background:#160e1b; }
+    .private-chat .chat-panel { width:min(100%,700px); height:var(--chat-height,100dvh); height:var(--chat-height,100svh); max-height:100%; align-self:start; display:flex; flex-direction:column; overflow:hidden; background:radial-gradient(ellipse at 85% 22%,#4a243744,transparent 35%),radial-gradient(ellipse at 7% 75%,#5b26383b,transparent 28%),linear-gradient(150deg,#1d1322,#130c19); border-inline:1px solid #e9aebd22; }
+    .chat-panel::before { content:''; pointer-events:none; position:absolute; inset:0; opacity:.34; background-image:radial-gradient(circle at 15% 29%,#f2cabe 0 1px,transparent 2px),radial-gradient(circle at 80% 47%,#f2cabe 0 1px,transparent 2px),radial-gradient(circle at 36% 77%,#f2cabe 0 1px,transparent 2px); background-size:190px 210px,250px 290px,170px 220px; }
+    .chat-header { position:relative; flex:none; padding:max(16px,env(safe-area-inset-top)) 58px 12px; text-align:center; border-bottom:1px solid #e9aebd26; background:#1b1020e8; }
+    .chat-header h2 { font:600 clamp(28px,6.8vw,40px)/1.1 'Cormorant Garamond',Georgia,serif; color:#f8e0de; margin:4px 0 3px; }
+    .chat-header p { color:#e7adb5; font-size:13px; margin:0 0 3px; font-style:italic; }
+    .chat-presence { min-height:18px; color:#cbb6c7; font-size:12px; }
+    .chat-presence.online::before { content:'●'; margin-right:5px; color:#84cc91; }
+    .private-chat .chat-back { left:12px; right:auto; top:max(13px,env(safe-area-inset-top)); width:42px;height:42px;font-size:32px;line-height:1; }
+    .chat-lock { position:absolute; top:max(13px,env(safe-area-inset-top)); right:12px; width:42px; height:42px; border:1px solid #e9aebd55; background:#29182b; border-radius:50%; cursor:pointer; }
+    .chat-setup { position:relative; z-index:1; flex:1; min-height:0; overflow:auto; padding:clamp(20px,5vw,36px); text-align:center; color:var(--ink); }
+    .chat-setup h3 { font:600 32px 'Cormorant Garamond',Georgia,serif; color:var(--gold); margin:14px 0; }
+    .chat-setup p { color:#d5b9c9; font-size:14px; line-height:1.55; margin:10px auto 20px; max-width:480px; }
+    .chat-setup label { color:#f1d4df; font-size:13px; display:block; margin-bottom:9px; }
+    .chat-setup input[type=password],.chat-setup input[type=text] { width:100%;max-width:480px; background:#291b2e; border:1px solid #e9aebd66; border-radius:13px; padding:12px; font:16px/1.3 sans-serif; color:#fff1f4; }
+    .chat-key-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin:10px auto 15px; }
+    .chat-key-actions .btn { font-size:12px; min-height:40px;padding:8px 12px; }
+    .chat-remember { margin:15px 0 !important; }
+    .chat-setup .chat-note { font-size:12px; color:#b79cac; }
+    .chat-conversation { position:relative; flex:1; min-height:0; display:flex; flex-direction:column; z-index:1; }
+    .chat-messages { display:flex; flex-direction:column; gap:10px; padding:15px clamp(12px,4vw,25px); flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+    .chat-day { align-self:center; font-size:12px; color:#dcb4c5; background:#392436; border-radius:18px; padding:4px 12px; margin:7px 0; }
+    .chat-row { display:flex; flex-direction:column; align-items:flex-start; max-width:100%; gap:4px; }
+    .chat-row.own { align-items:flex-end; }
+    .chat-bubble { background:#3a2337; border:1px solid #e9aebd23; border-radius:18px 18px 18px 5px; padding:9px 13px 6px; max-width:min(86%,510px); color:#f8eaf0; overflow-wrap:anywhere; white-space:pre-wrap; font-size:15px; line-height:1.45; }
+    .chat-row.own .chat-bubble { background:linear-gradient(140deg,#915563,#694155); border-radius:18px 18px 5px 18px; }
+    .chat-bubble.sticker-message { background:transparent!important; border:0; padding:0; }
+    .chat-bubble.sticker-message img { display:block; width:clamp(125px,43vw,205px); height:auto; object-fit:contain; border-radius:14px; }
+    .chat-meta { color:#e6bac7; font-size:10px; text-align:right; display:flex; justify-content:flex-end; align-items:center; gap:6px; margin-top:3px; }
+    .chat-reaction { background:#2b1c2b; border:1px solid #e9aebd55; border-radius:13px; padding:3px 7px; min-height:26px; min-width:34px; color:#f1beca; cursor:pointer; font-size:12px; }
+    .chat-reaction.active { background:#63374c; border-color:#e9aebd; }
+    .chat-empty { align-self:center; margin:auto; color:#c4a4b9; text-align:center; font-size:14px; }
+    .chat-notice { color:#e8cda4; font-size:12px; text-align:center; padding:0 12px 4px; }
+    .chat-notice:empty { display:none; }
+    .chat-composer { flex:none; display:grid; grid-template-columns:42px minmax(0,1fr) 44px; align-items:end; gap:7px; background:#2d1b2ce8; border:1px solid #e9aebd30; border-radius:22px; margin:6px 10px max(10px,env(safe-area-inset-bottom)); padding:7px; }
+    .chat-composer textarea { resize:none; width:100%; min-height:42px; max-height:100px; padding:10px 4px; border:0; outline:none; background:none; color:#fce7ed; font:inherit; font-size:16px; line-height:1.3; }
+    .chat-composer textarea::placeholder { color:#aa899f; }
+    .chat-send,.chat-sticker-button { width:42px;height:42px; border-radius:50%; cursor:pointer; border:1px solid #f0b5c55e; font-size:23px; color:#f8e3ea; background:#4d2e43; }
+    .chat-send { background:linear-gradient(135deg,#d78b94,#985567); box-shadow:0 0 14px #c8788a40; }
+    .chat-send:disabled,.chat-sticker-button:disabled { opacity:.45;cursor:default; }
+    .chat-sticker-picker { flex:none; max-height:min(230px,30dvh); display:grid; grid-template-columns:repeat(auto-fill,minmax(65px,1fr)); gap:5px; overflow:auto; padding:8px 12px;border-top:1px solid #e9aebd33;background:#25172e; }
+    .chat-sticker-picker button { background:transparent;border:0;padding:4px;cursor:pointer;color:#f6dce5; }
+    .chat-sticker-picker img { width:100%;max-height:76px;object-fit:contain;display:block; }
+    .private-chat [hidden], .chat-badge[hidden] { display:none !important; }
   </style>
 </head>
 <body>
@@ -569,6 +616,8 @@
       <div class="tz">по времени Владивостока</div>
     </section>
 
+    <button class="btn btn-primary chat-home" data-open="chat" type="button">💌 Наш чат <span id="chatBadge" class="chat-badge" hidden></span></button>
+
     <h2 class="menu-title">Выбери, что открыть</h2>
     <nav class="menu" id="menu" aria-label="Разделы">
       <div class="menu-group">
@@ -634,6 +683,41 @@
       <h3 id="wordDetailTitle"></h3>
       <p id="wordDetailText"></p>
     </dialog>
+  </div>
+
+  <div class="modal private-chat" id="chatModal" hidden role="dialog" aria-modal="true" aria-label="Наш чат">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel chat-panel" tabindex="-1">
+      <header class="chat-header">
+        <button class="modal-close chat-back" type="button" data-close aria-label="На главную">‹</button>
+        <div><h2>Наш чат ♡</h2><p>Только мы вдвоём</p><div id="chatPresence" class="chat-presence" aria-live="polite"></div></div>
+        <button id="chatKeyLock" class="chat-lock" type="button" title="Забыть сохранённый ключ" aria-label="Забыть ключ" hidden>🔒</button>
+      </header>
+      <div id="chatSetup" class="chat-setup">
+        <h3>Личная переписка</h3>
+        <p id="chatSetupStatus" role="status">Подключаемся…</p>
+        <div id="chatKeyTools" hidden>
+          <p>Один из вас создаёт общий секретный ключ, передаёт его лично второму, и оба вводят один и тот же ключ. Не отправляйте его в этот чат и не публикуйте на GitHub.</p>
+          <label for="chatKeyInput">Общий секретный ключ</label>
+          <input id="chatKeyInput" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Вставь ключ" maxlength="60">
+          <div class="chat-key-actions"><button id="chatKeyCreate" class="btn btn-ghost" type="button">Создать ключ</button><button id="chatKeyCopy" class="btn btn-ghost" type="button" hidden>Копировать созданный ключ</button><button id="chatKeyShow" class="btn btn-ghost" type="button">Показать / скрыть</button></div>
+          <label class="chat-remember"><input id="chatKeyRemember" type="checkbox" checked> Запомнить ключ на этом устройстве</label>
+          <button id="chatKeyUnlock" class="btn btn-primary" type="button">Открыть чат</button>
+          <p class="chat-note">Если ключ потеряется на обоих устройствах, старые сообщения нельзя будет расшифровать. Сохрани ключ в надёжном месте.</p>
+        </div>
+        <button id="chatRetry" class="btn btn-ghost" type="button" hidden>Повторить подключение</button>
+      </div>
+      <div id="chatConversation" class="chat-conversation" hidden>
+        <div id="chatMessages" class="chat-messages" role="log" aria-label="Переписка" aria-live="polite"></div>
+        <div id="chatNotice" class="chat-notice" role="status"></div>
+        <div id="chatStickers" class="chat-sticker-picker" hidden aria-label="Выбрать стикер"></div>
+        <form id="chatForm" class="chat-composer">
+          <button id="chatStickerBtn" class="chat-sticker-button" type="button" aria-label="Стикеры">☺</button>
+          <textarea id="chatInput" rows="1" placeholder="Напиши что-нибудь…" aria-label="Сообщение" maxlength="2000"></textarea>
+          <button id="chatSend" class="chat-send" type="submit" aria-label="Отправить">➤</button>
+        </form>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1218,7 +1302,7 @@
       setInterval(() => { if (!document.hidden) paintTimer(); }, 1000);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) paintTimer(); });
     }
-    function showMain() { $('#greet').textContent = greeting(); main.classList.add('visible'); $('#seasonBar').classList.add('show'); scrollTo(0, 0); startTimer(); }
+    function showMain() { setTimeout(()=>{chatStoredKey('get').then(k=>{if(k&&!chatBadgeStop)onlineSdk().then(api=>{const uid=api.auth.currentUser?.uid;if(uid)startChatBadge(api,uid);}).catch(()=>{});}).catch(()=>{});},0); $('#greet').textContent = greeting(); main.classList.add('visible'); $('#seasonBar').classList.add('show'); scrollTo(0, 0); startTimer(); }
 
     /* ================= Escape закрывает окна ================= */
     document.addEventListener('keydown', e => {
@@ -1256,6 +1340,7 @@
       requestAnimationFrame(() => { modal.classList.add('show'); items.forEach(n => modalIO.observe(n)); modal.querySelector('.modal-close').focus({ preventScroll: true }); });
     }
     function closeModal() {
+      stopPrivateChat();
       stopOnlineGame();
       if (!activeModal) return; if ($('#wordDetail').open) closeWordDetail(); const m = activeModal; activeModal = null; modalTimers.forEach(clearTimeout); modalTimers = [];
       m.classList.remove('show'); document.body.classList.remove('lock'); setTimeout(() => { m.hidden = true; }, 420);
@@ -1404,6 +1489,7 @@
       games: o => { gamesList(); openModal($('#sheetModal'), o); },
       candle: () => lightCandle(),
       silence: () => setSilence(true),
+      chat: o => privateChatView(o),
       stickers: o => {
         renderStickers();
         openModal($('#sheetModal'), o);
@@ -2004,6 +2090,92 @@
       })();
       render();
     }
+    /* НАШ ЧАТ. Личные тексты, выбор стикера и реакции шифруются AES-GCM на устройстве.
+       Firebase получает шифротекст, а также технические метаданные (UID, время, статус).
+       Ключ создаётся на телефоне случайным образом; на сервер и в HTML не записывается. */
+    const CHAT_ROOT='chat/private-v1', CHAT_KEY_LABEL='our-universe-chat-key-v1';
+    let privateChatStop=null, chatKeyMemory=null, chatBadgeStop=null;
+    function stopPrivateChat(){if(privateChatStop){const f=privateChatStop;privateChatStop=null;f();}}
+    const chatEncode=new TextEncoder(),chatDecode=new TextDecoder();
+    function chatB64(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+    function chatUnb64(s){if(typeof s!=='string'||!/^[A-Za-z0-9_-]+$/.test(s))throw new Error('invalid-base64');const a=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4));return Uint8Array.from(a,c=>c.charCodeAt(0));}
+    async function chatImportCode(code){const bytes=chatUnb64(code.trim());if(bytes.length!==32)throw new Error('invalid-key');return crypto.subtle.importKey('raw',bytes,{name:'AES-GCM'},false,['encrypt','decrypt']);}
+    async function chatEncrypt(key,plain,aad){const iv=crypto.getRandomValues(new Uint8Array(12));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:chatEncode.encode(aad)},key,chatEncode.encode(plain));return {iv:chatB64(iv),cipher:chatB64(cipher)};}
+    async function chatDecrypt(key,record,aad){const iv=chatUnb64(record.iv);if(iv.length!==12)throw new Error('invalid-iv');const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:chatEncode.encode(aad)},key,chatUnb64(record.cipher));return chatDecode.decode(plain);}
+    function chatKeyDb(){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(new Error('no-indexeddb'));return;}const r=indexedDB.open('our-universe-private-chat',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('keys'))r.result.createObjectStore('keys');};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(new Error('key-storage-blocked'));});}
+    async function chatStoredKey(action,key){const db=await chatKeyDb();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('keys',action==='get'?'readonly':'readwrite'),os=tx.objectStore('keys');let r=action==='get'?os.get(CHAT_KEY_LABEL):action==='put'?os.put(key,CHAT_KEY_LABEL):os.delete(CHAT_KEY_LABEL);tx.oncomplete=()=>resolve(action==='get'?r.result:null);tx.onerror=()=>reject(tx.error||r.error);tx.onabort=()=>reject(tx.error||new Error('key-storage-abort'));});}finally{db.close();}}
+    function startChatBadge(api,uid){
+      if(chatBadgeStop)return;
+      let messages={},seen=0;
+      const paint=()=>{const count=Object.values(messages||{}).filter(m=>m&&m.sender!==uid&&Number(m.sentAt)>seen).length;const badge=$('#chatBadge');badge.hidden=!count;badge.textContent=count>99?'99+':String(count);};
+      const a=api.onValue(api.query(api.ref(api.db,CHAT_ROOT+'/messages'),api.orderByKey(),api.limitToLast(100)),s=>{messages=s.val()||{};paint();},()=>{});
+      const b=api.onValue(api.ref(api.db,CHAT_ROOT+'/read/'+uid),s=>{seen=Number(s.val())||0;paint();},()=>{});
+      chatBadgeStop=()=>{a();b();chatBadgeStop=null;};
+    }
+    function privateChatView(opener){
+      if(activeModal)return;
+      stopPrivateChat();
+      openModal($('#chatModal'),opener);
+      const pane=$('#chatModal .chat-panel'), setup=$('#chatSetup'), setupStatus=$('#chatSetupStatus'), tools=$('#chatKeyTools'), keyField=$('#chatKeyInput'), createKey=$('#chatKeyCreate'), copyKey=$('#chatKeyCopy'), showKey=$('#chatKeyShow'), unlock=$('#chatKeyUnlock'), remember=$('#chatKeyRemember'), retry=$('#chatRetry'), lock=$('#chatKeyLock');
+      const conv=$('#chatConversation'), feed=$('#chatMessages'), notice=$('#chatNotice'), form=$('#chatForm'), input=$('#chatInput'), send=$('#chatSend'), picker=$('#chatStickers'), stickerBtn=$('#chatStickerBtn'), presence=$('#chatPresence');
+      let closed=false,api=null,uid=null,key=null,verification=null,generatedCode='',busy=false,connected=false,offset=0;
+      let messages={},read={},people={},subs=[],stopMessages=null,limit=100,renderId=0,lastMark=0,displayedMax=0,atBottom=true,scrolledOnce=false;
+      let pRef=null,pDisconnect=null,pGeneration=0,typing=false,typingTimer=null,heartbeat=null,statusTick=null,lastTyping=0;
+      const cache=new Map();
+      setup.hidden=false;conv.hidden=true;tools.hidden=true;retry.hidden=true;lock.hidden=true;copyKey.hidden=true;createKey.hidden=true;keyField.value='';keyField.type='password';input.value='';feed.replaceChildren();presence.textContent='';presence.classList.remove('online');notice.textContent='';picker.hidden=true;picker.replaceChildren();
+      function measure(){if(closed)return;pane.style.setProperty('--chat-height',Math.round(window.visualViewport?.height||window.innerHeight)+'px');}
+      measure();window.visualViewport?.addEventListener('resize',measure);
+      function closePresence(){pGeneration++;if(typingTimer){clearTimeout(typingTimer);typingTimer=null;}const r=pRef,d=pDisconnect;pRef=null;pDisconnect=null;typing=false;if(r&&api){api.remove(r).then(()=>d?.cancel()).catch(()=>{});}}
+      privateChatStop=()=>{closed=true;renderId++;if(stopMessages)stopMessages();subs.forEach(f=>f());subs=[];clearInterval(heartbeat);clearInterval(statusTick);closePresence();window.visualViewport?.removeEventListener('resize',measure);document.removeEventListener('visibilitychange',visibility);keyField.value='';input.value='';feed.replaceChildren();picker.replaceChildren();key=null;cache.clear();};
+      function netError(e){if(closed)return;const msg=String(e?.code||e?.message||'');if(!api||!key){setupStatus.textContent=msg.toLowerCase().includes('permission')?'Это устройство пока не разрешено в правилах Firebase.':'Не удалось подключиться. Проверь интернет, затем попробуй ещё раз.';if(uid&&msg.toLowerCase().includes('permission'))setupStatus.textContent+=' UID: '+uid;retry.hidden=false;}
+        else notice.textContent='Не удалось синхронизировать чат. Проверь интернет.';}
+      function refreshPresence(){if(!key||closed)return;const now=Date.now()+offset;const sessions=Object.entries(people||{}).filter(([u])=>u!==uid).flatMap(([,v])=>Object.values(v||{}));const active=sessions.some(s=>s&&now-Number(s.lastSeen)<80000);const isTyping=sessions.some(s=>s?.typing===true&&now-Number(s.lastSeen)<7000);presence.classList.toggle('online',active);presence.textContent=isTyping?'Печатает…':active?'В сети':'Не в сети';}
+      async function updatePresence(){if(!pRef||!connected||closed||document.hidden||!key)return;try{await api.set(pRef,{lastSeen:api.serverTimestamp(),typing});}catch{}}
+      async function connectPresence(){if(closed||!key||!connected||document.hidden||pRef)return;const gen=++pGeneration,r=api.push(api.ref(api.db,CHAT_ROOT+'/presence/'+uid));pRef=r;const d=api.onDisconnect(r);pDisconnect=d;try{await d.remove();if(closed||gen!==pGeneration||!connected||document.hidden){try{await d.cancel();}catch{}return;}await updatePresence();}catch{if(pRef===r)pRef=null;}}
+      function visibility(){if(document.hidden)closePresence();else{connectPresence();markRead();}}
+      document.addEventListener('visibilitychange',visibility);
+      function endTyping(){typing=false;if(typingTimer){clearTimeout(typingTimer);typingTimer=null;}updatePresence();}
+      input.oninput=()=>{if(!key||closed)return;if(input.value.trim()){typing=true;const now=Date.now();if(now-lastTyping>1000){lastTyping=now;updatePresence();}clearTimeout(typingTimer);typingTimer=setTimeout(endTyping,3000);}else endTyping();input.style.height='auto';input.style.height=Math.min(100,input.scrollHeight)+'px';};
+      function fmtTime(v){return new Date(v).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}
+      function fmtDay(v){const d=new Date(v),n=new Date(),y=new Date();y.setDate(y.getDate()-1);const same=(a,b)=>a.toDateString()===b.toDateString();return same(d,n)?'Сегодня':same(d,y)?'Вчера':d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});}
+      function bottom(){return feed.scrollHeight-feed.scrollTop-feed.clientHeight<70;}
+      function markRead(){if(closed||!key||!connected||document.hidden||!atBottom||!displayedMax||displayedMax<=lastMark||displayedMax<=Number(read[uid]||0))return;const mark=displayedMax;lastMark=mark;api.runTransaction(api.ref(api.db,CHAT_ROOT+'/read/'+uid),n=>Math.max(Number(n)||0,mark),{applyLocally:false}).catch(()=>{lastMark=0;});}
+      feed.onscroll=()=>{atBottom=bottom();if(atBottom)markRead();};
+      async function decodeCached(id,r,aad){const cacheId=id+':'+r.iv+':'+r.cipher;if(cache.has(cacheId))return cache.get(cacheId);const decoded=await chatDecrypt(key,r,aad);if(cache.size>2400)cache.clear();cache.set(cacheId,decoded);return decoded;}
+      async function renderMessages(){if(closed||!key)return;const generation=++renderId,oldTop=feed.scrollTop,oldHeight=feed.scrollHeight,wasBottom=!scrolledOnce||bottom();const entries=Object.entries(messages||{}).sort((a,b)=>(Number(a[1].sentAt)||0)-(Number(b[1].sentAt)||0)||a[0].localeCompare(b[0]));const fragment=document.createDocumentFragment();let day='',maxSeen=0;
+        if(entries.length>=limit&&limit<1000){const older=el('button','btn btn-ghost','Загрузить предыдущие сообщения');older.type='button';older.onclick=()=>{limit=Math.min(1000,limit+100);subscribeMessages();};fragment.append(older);}
+        if(!entries.length)fragment.append(el('div','chat-empty','Здесь будет ваша история. Напиши что-нибудь тёплое ♡'));
+        for(const [id,m] of entries){if(closed||generation!==renderId)return;if(!m||typeof m.sender!=='string'||!Number.isFinite(Number(m.sentAt)))continue;let payload=null;try{payload=JSON.parse(await decodeCached('m'+id,m,'message:'+id+':'+m.sender));}catch{}
+          const date=Number(m.sentAt),label=fmtDay(date);if(label!==day){day=label;fragment.append(el('div','chat-day',label));}
+          const row=el('div','chat-row'+(m.sender===uid?' own':'')),bubble=el('div','chat-bubble');
+          if(payload?.kind==='text'&&typeof payload.text==='string'){bubble.textContent=payload.text;maxSeen=Math.max(maxSeen,date);}
+          else if(payload?.kind==='sticker'&&typeof payload.cap==='string'){maxSeen=Math.max(maxSeen,date);const st=STICKERS.find(s=>s.cap===payload.cap);if(st){bubble.classList.add('sticker-message');const img=el('img');img.src=st.src;img.alt=st.cap;img.loading='lazy';bubble.append(img);}else bubble.textContent='Стикер: '+payload.cap;}
+          else bubble.textContent='🔒 Сообщение не удалось расшифровать';
+          const meta=el('div','chat-meta',fmtTime(date));if(m.sender===uid){const otherRead=Object.entries(read||{}).some(([u,v])=>u!==uid&&Number(v)>=date);meta.append(el('span','',otherRead?'✓✓':'✓'));meta.lastChild.title=otherRead?'Прочитано':'Отправлено';}bubble.append(meta);row.append(bubble);
+          if(payload){let hearts=0,myHeart=false;for(const [ru,r] of Object.entries(m.reactions||{})){try{if(await decodeCached('r'+id+ru,r,'reaction:'+id+':'+ru)==='heart'){hearts++;if(ru===uid)myHeart=true;}}catch{}}
+            const react=el('button','chat-reaction'+(myHeart?' active':''),hearts?'❤️ '+hearts:'♡');react.type='button';react.title=myHeart?'Убрать реакцию':'Поставить сердечко';react.setAttribute('aria-label',react.title);react.disabled=!connected;react.onclick=()=>toggleReaction(id,myHeart);row.append(react);}
+          fragment.append(row);
+        }
+        if(closed||generation!==renderId)return;feed.replaceChildren(fragment);displayedMax=maxSeen;scrolledOnce=true;if(wasBottom){feed.scrollTop=feed.scrollHeight;atBottom=true;requestAnimationFrame(markRead);}else{feed.scrollTop=oldTop+Math.max(0,feed.scrollHeight-oldHeight);atBottom=bottom();}
+      }
+      function subscribeMessages(){if(stopMessages)stopMessages();stopMessages=api.onValue(api.query(api.ref(api.db,CHAT_ROOT+'/messages'),api.orderByKey(),api.limitToLast(limit)),s=>{messages=s.val()||{};renderMessages();},netError);}
+      async function toggleReaction(id,active){if(closed||!key||!connected)return;const r=api.ref(api.db,CHAT_ROOT+'/messages/'+id+'/reactions/'+uid);try{if(active)await api.remove(r);else await api.set(r,await chatEncrypt(key,'heart','reaction:'+id+':'+uid));}catch(e){netError(e);}}
+      function updateControls(){send.disabled=!key||!connected||busy;stickerBtn.disabled=!key||!connected||busy;if(!connected&&key)notice.textContent='Нет соединения. Сообщения появятся после подключения.';else if(notice.textContent.startsWith('Нет соединения'))notice.textContent='';}
+      async function sendPayload(payload){if(closed||!key||!connected||busy)return false;busy=true;updateControls();try{const message=api.push(api.ref(api.db,CHAT_ROOT+'/messages'));const encoded=await chatEncrypt(key,JSON.stringify(payload),'message:'+message.key+':'+uid);if(closed)return false;await api.set(message,{sender:uid,sentAt:api.serverTimestamp(),...encoded});atBottom=true;feed.scrollTop=feed.scrollHeight;notice.textContent='';return true;}catch(e){netError(e);return false;}finally{busy=false;updateControls();}}
+      form.onsubmit=async e=>{e.preventDefault();const text=input.value.trim().slice(0,2000);if(!text)return;endTyping();if(await sendPayload({kind:'text',text})&&input.value.trim()===text){input.value='';input.style.height='auto';}};
+      stickerBtn.onclick=()=>{if(picker.hidden){if(!picker.children.length){STICKERS.forEach(st=>{const btn=el('button');btn.type='button';btn.setAttribute('aria-label',st.cap);btn.title=st.cap;const img=el('img');img.src=st.src;img.alt=st.cap;img.loading='lazy';btn.append(img);btn.onclick=async()=>{if(await sendPayload({kind:'sticker',cap:st.cap})){picker.hidden=true;stickerBtn.setAttribute('aria-expanded','false');}};picker.append(btn);});}picker.hidden=false;stickerBtn.setAttribute('aria-expanded','true');}else{picker.hidden=true;stickerBtn.setAttribute('aria-expanded','false');}};
+      async function startConversation(k){if(closed)return;key=k;chatKeyMemory=k;setup.hidden=true;conv.hidden=false;lock.hidden=false;keyField.value='';generatedCode='';copyKey.hidden=true;notice.textContent='';updateControls();subscribeMessages();subs.push(api.onValue(api.ref(api.db,CHAT_ROOT+'/read'),s=>{read=s.val()||{};renderMessages();},netError));subs.push(api.onValue(api.ref(api.db,CHAT_ROOT+'/presence'),s=>{people=s.val()||{};refreshPresence();},netError));subs.push(api.onValue(api.ref(api.db,'.info/serverTimeOffset'),s=>{offset=Number(s.val())||0;},()=>{}));subs.push(api.onValue(api.ref(api.db,'.info/connected'),s=>{connected=!!s.val();updateControls();renderMessages();if(connected)connectPresence();else{pGeneration++;pRef=null;pDisconnect=null;}},netError));heartbeat=setInterval(()=>{if(!pRef)connectPresence();else updatePresence();},25000);statusTick=setInterval(refreshPresence,1500);startChatBadge(api,uid);}
+      async function verifyKey(k,allowNew){const vRef=api.ref(api.db,CHAT_ROOT+'/verification');let v=(await api.get(vRef)).val();if(v===null&&allowNew){const candidate=await chatEncrypt(k,'our-universe-verified-v1','verification:private-v1');await api.runTransaction(vRef,x=>x===null?candidate:undefined,{applyLocally:false});v=(await api.get(vRef)).val();}if(!v)return false;try{return await chatDecrypt(k,v,'verification:private-v1')==='our-universe-verified-v1';}catch{return false;}}
+      createKey.onclick=()=>{if(verification)return;generatedCode=chatB64(crypto.getRandomValues(new Uint8Array(32)));keyField.type='text';keyField.value=generatedCode;copyKey.hidden=false;setupStatus.textContent='Ключ создан. Сохрани его и лично передай второму игроку.';};
+      copyKey.onclick=async()=>{if(!generatedCode)return;try{await navigator.clipboard.writeText(generatedCode);copyKey.textContent='Скопировано!';}catch{keyField.type='text';keyField.select();copyKey.textContent='Выделено — скопируй вручную';}};
+      showKey.onclick=()=>{keyField.type=keyField.type==='password'?'text':'password';};
+      unlock.onclick=async()=>{if(closed||busy)return;busy=true;unlock.disabled=true;setupStatus.textContent='Проверяем ключ…';try{const code=keyField.value.trim(),k=await chatImportCode(code);if(generatedCode&&code===generatedCode&&!window.confirm('Убедись, что ключ сохранён в надёжном месте. Без него восстановить переписку нельзя. Продолжить?')){setupStatus.textContent='Сохрани ключ, затем открой чат.';return;}if(!await verifyKey(k,true)){setupStatus.textContent='Ключ не совпадает. Введи тот же ключ, который использовал второй игрок.';return;}if(closed)return;if(remember.checked){try{await chatStoredKey('put',k);}catch{setupStatus.textContent='Ключ не удалось сохранить. При следующем входе введи его снова.';}}else{try{await chatStoredKey('delete');}catch{}}await startConversation(k);}catch(e){setupStatus.textContent=e?.message==='invalid-key'||e?.message==='invalid-base64'?'Нужен правильный секретный ключ из 43 символов.':'Не удалось проверить ключ. Проверь интернет и правила.';}finally{busy=false;unlock.disabled=false;updateControls();}};
+      retry.onclick=()=>{stopPrivateChat();closeModal();setTimeout(()=>privateChatView(opener),450);};
+      lock.onclick=async()=>{if(!window.confirm('Забыть сохранённый ключ только на этом устройстве? Чтобы снова читать сообщения, понадобится тот же ключ.'))return;try{await chatStoredKey('delete');}catch{notice.textContent='Не удалось удалить сохранённый ключ.';return;}chatKeyMemory=null;if(chatBadgeStop)chatBadgeStop();$('#chatBadge').hidden=true;stopPrivateChat();closeModal();setTimeout(()=>privateChatView(opener),450);};
+      (async()=>{try{if(!window.isSecureContext||!crypto.subtle){setupStatus.textContent='Для шифрования открой опубликованный HTTPS-сайт.';return;}api=await onlineSdk();if(closed)return;uid=api.auth.currentUser?.uid;if(!uid)throw new Error('auth/no-user');verification=(await api.get(api.ref(api.db,CHAT_ROOT+'/verification'))).val();if(closed)return;let saved=chatKeyMemory;if(!saved){try{saved=await chatStoredKey('get');}catch{}}if(saved&&verification&&await verifyKey(saved,false)){await startConversation(saved);return;}
+      tools.hidden=false;createKey.hidden=!!verification;setupStatus.textContent=verification?'Введи общий секретный ключ. Его знает только тот, кто настроил чат.':'Первый вход. Создай общий секретный ключ для вас двоих.';}catch(e){netError(e);}})();
+    }
+
     /* Игра «Собери сердце»: детали лежат вперемешку внизу, нужно перетащить каждую на своё место в сердце.
        Все детали одного цвета — подходят только по форме (по зубчикам). */
     const PZ_TRAY_COLS = 6, PZ_SLOT_HEIGHT = 77; // стол расширяется по числу деталей
