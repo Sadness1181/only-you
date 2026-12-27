@@ -30,6 +30,7 @@
     .ambient { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
     .float-heart { position:absolute; bottom:-60px; left:var(--left); font-size:var(--size); color:var(--color); opacity:0; will-change:transform,opacity;
       filter: blur(var(--blur,0px)) drop-shadow(0 0 10px rgba(233,174,189,.18)); animation: floatUp var(--duration,22s) linear infinite; animation-delay:var(--delay,0s); }
+    .float-heart svg { display:block; width:1em; height:1em; overflow:visible; }
     @keyframes floatUp { 0%{transform:translate3d(0,0,0) rotate(calc(var(--rot)*-1)); opacity:0} 12%{opacity:1} 85%{opacity:.7} 100%{transform:translate3d(var(--drift),-118vh,0) rotate(var(--rot)); opacity:0} }
     .burst-heart { position:fixed; z-index:200; pointer-events:none; font-size:var(--s); color:var(--c); left:0; top:0; translate:var(--x) var(--y);
       animation: burst var(--t,1.15s) cubic-bezier(.2,.8,.3,1) forwards; text-shadow:0 0 12px rgba(233,174,189,.6); }
@@ -268,35 +269,36 @@
     @keyframes breathe { 0%,100% { transform:scale(.985); text-shadow:0 0 20px rgba(244,182,198,.55), 0 0 55px rgba(233,174,189,.3); } 50% { transform:scale(1.02); text-shadow:0 0 30px rgba(244,182,198,.9), 0 0 85px rgba(233,174,189,.55), 0 0 130px rgba(217,189,139,.28); } }
     .silence-tip { position:absolute; left:0; right:0; bottom:max(7vh,30px); text-align:center; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:rgba(201,184,195,.45); }
 
-    /* ===== свеча ===== */
-    #candle { position:fixed; inset:0; z-index:92; display:grid; place-items:center; align-content:center; cursor:pointer; opacity:0; transition:opacity .8s var(--ease); -webkit-tap-highlight-color:transparent;
-      background:radial-gradient(circle at 50% 44%, rgba(70,32,10,.9), rgba(10,5,3,.96) 70%); }
+    /* ===== свеча: живое пламя, металл и стекающий воск ===== */
+    #candle { position:fixed; inset:0; z-index:92; display:grid; place-items:center; align-content:center; cursor:pointer; opacity:0;
+      transition:opacity .8s var(--ease); -webkit-tap-highlight-color:transparent; overflow:hidden; padding-bottom:clamp(52px,12vh,108px);
+      background:radial-gradient(ellipse at 50% 42%, #302014 0%, #180e0b 35%, #0c0808 70%, #070507 100%); }
     #candle[hidden] { display:none; }
     #candle.show { opacity:1; }
-    .candle-glow { position:absolute; left:50%; top:44%; width:min(120vmin,760px); height:min(120vmin,760px); translate:-50% -50%; border-radius:50%; pointer-events:none;
-      background:radial-gradient(circle, rgba(255,190,90,.38) 0%, rgba(255,150,60,.16) 35%, transparent 68%); animation:glow 3.2s ease-in-out infinite; transition:opacity .6s; }
-    @keyframes glow { 0%,100% { opacity:.8; transform:scale(.97); } 35% { opacity:1; transform:scale(1.03); } 65% { opacity:.88; transform:scale(.99); } }
-    #candle.out .candle-glow { opacity:0; animation:none; }
-    .candle-wrap { position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; }
-    .candle-svg { width:clamp(110px,26vw,160px); height:auto; overflow:visible; filter:drop-shadow(0 0 26px rgba(255,170,70,.45)); }
-    .flame-g { transform-origin:60px 100px; animation:flick 1.7s ease-in-out infinite; }
-    @keyframes flick { 0%,100% { transform:scale(1,1) skewX(0); } 20% { transform:scale(.96,1.05) skewX(-2deg); } 45% { transform:scale(1.03,.96) skewX(2.2deg); } 70% { transform:scale(.98,1.04) skewX(-1.4deg); } }
-    .flame-inner { transform-origin:60px 98px; animation:flick2 1.1s ease-in-out infinite; }
-    @keyframes flick2 { 0%,100% { transform:scale(1); } 50% { transform:scale(.9,1.07); } }
-    #candle.out .flame-g { animation:none; transform:scale(.15,.02); opacity:0; transition:transform .45s ease-in, opacity .45s ease-in; }
-    .smoke { opacity:0; }
-    #candle.out .smoke { animation:smoke 1.3s ease-out forwards; }
-    @keyframes smoke { 0% { opacity:0; transform:translateY(8px) scaleY(.6); } 25% { opacity:.65; } 100% { opacity:0; transform:translateY(-52px) scaleY(1.2); } }
-    .drip { transform-box:fill-box; transform-origin:top; animation:dripGrow 22s ease-in-out infinite; }
-    .dr2 { animation-duration:36s; animation-delay:-4s; } .dr3 { animation-duration:26s; animation-delay:-9s; }
-    @keyframes dripGrow { 0%{transform:scaleY(.08); opacity:0} 5%{opacity:1} 70%{transform:scaleY(1)} 80%{transform:scaleY(1); opacity:1} 100%{transform:scaleY(1); opacity:0} }
-    .drop { opacity:0; animation:dropFall 13s ease-in infinite; } .dp2 { animation-duration:17s; animation-delay:-6s; }
-    @keyframes dropFall { 0%,20%{transform:translateY(0) scale(.6); opacity:0} 28%{opacity:1; transform:translateY(0) scale(1)} 80%{opacity:1} 96%,100%{transform:translateY(54px) scale(.9); opacity:0} }
-    .pool { transform-box:fill-box; transform-origin:center; animation:poolGrow 30s ease-in-out infinite alternate; }
-    @keyframes poolGrow { from{transform:scaleX(.55); opacity:.4} to{transform:scaleX(1.05); opacity:.95} }
-    .candle-text { font:italic 500 clamp(38px,9vw,60px)/1 'Cormorant Garamond',Georgia,serif; color:#ffe9cf; text-shadow:0 0 22px rgba(255,170,80,.7), 0 0 60px rgba(255,140,50,.35); margin-top:6px; }
+    .candle-glow { position:absolute; left:50%; top:40%; width:min(150vmin,900px); height:min(150vmin,900px); translate:-50% -50%; border-radius:50%; pointer-events:none;
+      background:radial-gradient(ellipse, rgba(255,168,67,.25) 0%, rgba(245,129,38,.10) 27%, rgba(181,74,22,.028) 52%, transparent 71%);
+      opacity:.85; transition:opacity .6s; }
+    #candle.out .candle-glow { opacity:0 !important; }
+    .candle-wrap { position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; padding:0 12px; }
+    .candle-svg { display:block; width:clamp(180px,42vw,260px); max-height:55svh; height:auto; overflow:visible; flex-shrink:0; }
+    #candle.out .candle-body-photo, #candle.out .candle-wet-wax { filter:brightness(.30) saturate(.72) !important; transition:filter .65s ease-out; }
+    .candle-flame-assembly { transform-origin:58.3px 108.8px; }
+    #candle.out .candle-flame-assembly { transform:scale(.15,.03); opacity:0; transition:transform .43s ease-in, opacity .38s ease-in; }
+    .candle-smoke { opacity:0; transform-origin:58.3px 108.8px; }
+    #candle.out .candle-smoke { animation:candleSmoke 1.4s ease-out forwards; }
+    @keyframes candleSmoke { 0% { opacity:0; transform:translateY(3px) scale(.8,.3); } 25% { opacity:.58; } 100% { opacity:0; transform:translate(8px,-40px) scale(1.45,1.2); } }
+    .candle-text { font:italic 500 clamp(38px,9vw,60px)/1 'Cormorant Garamond',Georgia,serif; color:#ffe9cf; text-shadow:0 0 22px rgba(255,170,80,.7), 0 0 60px rgba(255,140,50,.35); margin-top:4px; }
     #candle.out .candle-text { opacity:0; transition:opacity .5s; }
-    .candle-hint { position:absolute; left:0; right:0; bottom:max(7vh,30px); text-align:center; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,220,180,.5); }
+    .candle-actions { position:absolute; left:12px; right:12px; bottom:max(5vh,env(safe-area-inset-bottom),14px); display:grid; justify-items:center; gap:10px; text-align:center; }
+    .candle-hint { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,220,180,.62); margin:0; }
+    .candle-actions button { min-height:40px; padding:9px 16px; border:1px solid rgba(255,222,183,.28); border-radius:999px; background:rgba(255,214,174,.07); color:#ffe0b9; font-family:inherit; font-weight:500; line-height:1.2; font-size:12px; cursor:pointer; }
+    .candle-actions button[hidden] { display:none; }
+    .candle-actions button:focus-visible { outline:2px solid #ffc680; outline-offset:3px; }
+    .candle-actions button:disabled { opacity:.55; cursor:default; }
+    @media (max-height:510px) and (orientation:landscape) {
+      .candle-svg { max-height:45svh; } .candle-text { font-size:36px; }
+      .candle-actions { bottom:max(env(safe-area-inset-bottom),8px); gap:5px; }
+    }
 
     #fireworks { position:fixed; inset:0; z-index:150; width:100%; height:100%; pointer-events:none; }
 
@@ -325,6 +327,19 @@
     .track .a { color:var(--gold); font-size:11px; letter-spacing:.12em; text-transform:uppercase; margin:4px 0 8px; }
     .track .w { font:italic 500 19px/1.4 'Cormorant Garamond',Georgia,serif; color:#f3dde2; margin:0; }
     .track a { color:#e8cda4; font-size:12px; }
+    /* Избранные треки — такие же сердечки, как в стикерах. */
+    .track { grid-template-columns:34px minmax(0,1fr); }
+    .track-head { display:flex; align-items:flex-start; gap:8px; }
+    .track-head .t { flex:1; min-width:0; overflow-wrap:anywhere; }
+    .track-favorite { display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; margin:-8px -5px -5px 0; padding:0; border:0; border-radius:50%; font:400 28px/1 Georgia,serif; color:var(--rose); background:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    .track-favorite[aria-pressed="true"] { color:#ffb6cc; text-shadow:0 0 10px rgba(255,155,190,.7); }
+    .track-favorite:hover { background:rgba(233,174,189,.12); }
+    .track-favorite:focus-visible, .track-filter:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+    .track-filters { display:flex; flex-wrap:wrap; gap:8px; margin:-3px 0 14px; justify-content:center; }
+    .track-filter { min-height:40px; padding:8px 14px; border-radius:999px; background:rgba(255,255,255,.04); border:1px solid rgba(233,174,189,.18); color:var(--muted); font:600 12px 'Manrope',sans-serif; cursor:pointer; }
+    .track-filter[aria-pressed="true"] { color:#fff1ee; border-color:rgba(233,174,189,.65); background:rgba(233,174,189,.14); }
+    .track-filter:hover { background:rgba(233,174,189,.1); }
+    @media (max-width:480px) { .track { grid-template-columns:24px minmax(0,1fr); gap:8px; padding:13px 11px; } .track .t { font-size:22px; } }
 
     .game-card { padding:22px 18px; border-radius:20px; text-align:center; background:rgba(233,174,189,.08); border:1px solid rgba(233,174,189,.25); }
     .game-card .gi { font-size:38px; }
@@ -418,6 +433,46 @@
     .ttt-cell:disabled { cursor:default; opacity:1; }
     .ttt-cell.win { background:rgba(233,174,189,.24); border-color:var(--gold); box-shadow:0 0 16px rgba(233,174,189,.26); }
     .ttt-score { margin:0 auto 15px; color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+    /* 2048 — локальная игра, поле 5×5 */
+    .g2048 { width:min(100%,400px); margin:0 auto; text-align:center; }
+    .g2048 .lead { margin:0 0 12px; }
+    .g2048-scores { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:0 0 10px; }
+    .g2048-counter { display:grid; gap:4px; background:rgba(233,174,189,.09); border:1px solid rgba(233,174,189,.23); border-radius:14px; padding:9px; color:var(--gold); font-size:11px; letter-spacing:.08em; }
+    .g2048-counter strong { color:var(--ink); font:700 23px/1 'Manrope',sans-serif; letter-spacing:0; font-variant-numeric:tabular-nums; }
+    .g2048-board { position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(4px,1.3vw,8px); background:rgba(15,9,22,.62); border:1px solid rgba(233,174,189,.25); border-radius:18px; padding:clamp(6px,1.8vw,10px); touch-action:none; user-select:none; -webkit-user-select:none; outline-offset:3px; }
+    .g2048-cell { aspect-ratio:1; min-width:0; display:grid; place-items:center; overflow:hidden; background:rgba(233,174,189,.07); border:1px solid rgba(233,174,189,.07); border-radius:clamp(7px,2vw,12px); color:#382433; font:800 clamp(13px,5vw,25px)/1 'Manrope',sans-serif; font-variant-numeric:tabular-nums; transition:none; }
+    .g2048-cell[data-n="2"] { background:#f7dce4; }
+    .g2048-cell[data-n="4"] { background:#f0c0d0; }
+    .g2048-cell[data-n="8"] { background:#ed9cb7; }
+    .g2048-cell[data-n="16"] { background:#d8789d; color:#25111f; }
+    .g2048-cell[data-n="32"] { background:#bc5482; color:#fff5f8; }
+    .g2048-cell[data-n="64"] { background:#9f3f73; color:#fff5f8; }
+    .g2048-cell[data-n="128"] { background:#e9c99a; }
+    .g2048-cell[data-n="256"] { background:#dfaf79; }
+    .g2048-cell[data-n="512"] { background:#cb8d50; color:#25111f; }
+    .g2048-cell[data-n="1024"] { background:#9464a6; color:#fff5f8; }
+    .g2048-cell[data-n="2048"] { background:linear-gradient(135deg,#ffd99e,#f59fc0); color:#382433; box-shadow:inset 0 0 10px #fff3c0,0 0 12px #f7a9be88; }
+    .g2048-cell.high { background:linear-gradient(145deg,#704b91,#3f294e); color:#fff6e8; }
+    .g2048-cell.long { font-size:clamp(9px,3.8vw,19px); }
+    .g2048-cell.spawn { animation:g2048Pop .22s cubic-bezier(.21,.8,.34,1.22) both; }
+    .g2048-cell.merge { position:relative; z-index:2; animation:g2048Merge .26s cubic-bezier(.17,.8,.31,1) both; }
+    @keyframes g2048Pop { 0% { transform:scale(.88); } 100% { transform:scale(1); } }
+    @keyframes g2048Merge { 0%,100% { transform:scale(1); } 45% { transform:scale(1.07); } }
+    /* Движущиеся копии лежат над неподвижной сеткой, сливаясь ровно в общей клетке. */
+    .g2048-motion { position:absolute; inset:0; z-index:3; pointer-events:none; overflow:visible; }
+    .g2048-ghost { position:absolute; margin:0; box-sizing:border-box; transition:transform 150ms cubic-bezier(.2,.72,.26,1); will-change:transform; }
+    .g2048-board.moving > .g2048-cell.moving-source { background:rgba(233,174,189,.07); color:transparent; border-color:rgba(233,174,189,.07); box-shadow:none; animation:none; transition:none; }
+    .g2048-status { min-height:2.7em; margin:9px 0 4px; color:var(--gold); font-size:13px; line-height:1.35; }
+    .g2048-directions { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin:7px 0 12px; }
+    .g2048-directions .btn { padding:0; min-height:44px; font-size:23px; }
+    .g2048-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .g2048-actions .btn,.g2048-confirm .btn { padding:0 9px; min-height:46px; font-size:12px; letter-spacing:0; }
+    .g2048 .btn:disabled { opacity:.42; cursor:default; transform:none; }
+    .g2048-confirm { margin:12px 0 0; padding:13px; border:1px solid rgba(233,174,189,.35); border-radius:15px; background:rgba(233,174,189,.09); }
+    .g2048-confirm[hidden] { display:none; }
+    .g2048-confirm p { color:var(--ink); font-size:13px; margin:0 0 10px; line-height:1.5; }
+    .g2048-note { color:var(--muted); font-size:11px; line-height:1.4; margin:12px 0 0; }
+    @media(prefers-reduced-motion:reduce) { .g2048-cell,.g2048-ghost { animation:none!important; transition:none!important; } }
     /* Праздничные экраны входа */
     .gate-card { position:relative; overflow:hidden; }
     .gate-card > :not(.holiday-decor) { position:relative; z-index:1; }
@@ -443,35 +498,74 @@
     <div class="silence-tip">коснись, чтобы вернуться</div>
   </div>
 
-  <div id="candle" hidden role="button" aria-label="Свеча. Коснись, чтобы задуть">
+  <div id="candle" hidden role="dialog" aria-modal="true" aria-label="Свеча" tabindex="-1">
     <div class="candle-glow"></div>
     <div class="candle-wrap">
-      <svg class="candle-svg" viewBox="0 0 120 230" aria-hidden="true">
+      <svg class="candle-svg" viewBox="0 31 120 211" aria-hidden="true">
         <defs>
-          <radialGradient id="flameG" cx="50%" cy="78%" r="72%"><stop offset="0" stop-color="#fff4c0"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a2b"/></radialGradient>
-          <linearGradient id="waxG" x1="0" x2="1"><stop offset="0" stop-color="#e9d3b4"/><stop offset=".45" stop-color="#fff2de"/><stop offset="1" stop-color="#d9bf9c"/></linearGradient>
+          <linearGradient id="candleWaxG" x1="0%" y1="0%" x2="100%" y2="0%"><stop stop-color="#795433"/><stop offset=".18" stop-color="#ae8151"/><stop offset=".46" stop-color="#e7bf8a"/><stop offset=".59" stop-color="#f8dca8"/><stop offset=".78" stop-color="#cba174"/><stop offset="1" stop-color="#825832"/></linearGradient>
+          <radialGradient id="candleFlameG" cx="47%" cy="67%" r="77%"><stop stop-color="#fffef2"/><stop offset=".34" stop-color="#fffadf"/><stop offset=".58" stop-color="#fff099"/><stop offset=".77" stop-color="#ffce54"/><stop offset=".92" stop-color="#f98920"/><stop offset="1" stop-color="#d0540d" stop-opacity=".68"/></radialGradient>
+          <linearGradient id="candleCoreG" x1="0%" y1="100%" x2="0%" y2="0%"><stop stop-color="#fffbd8" stop-opacity=".1"/><stop offset=".18" stop-color="#fff9cd" stop-opacity=".93"/><stop offset=".48" stop-color="#fffef6"/><stop offset=".72" stop-color="#fffef0" stop-opacity=".94"/><stop offset="1" stop-color="#fff5bb" stop-opacity=".08"/></linearGradient>
+          <radialGradient id="candleBlueG" cx="48%" cy="86%" r="78%"><stop stop-color="#3c2b72" stop-opacity=".52"/><stop offset=".36" stop-color="#605fc1" stop-opacity=".64"/><stop offset=".65" stop-color="#a8adff" stop-opacity=".48"/><stop offset="1" stop-color="#bfc2ff" stop-opacity="0"/></radialGradient>
+          <radialGradient id="candleHaloG"><stop stop-color="#ffca78" stop-opacity=".37"/><stop offset=".34" stop-color="#ffa748" stop-opacity=".16"/><stop offset=".65" stop-color="#ff8a26" stop-opacity=".05"/><stop offset="1" stop-color="#f56d0d" stop-opacity="0"/></radialGradient>
+          <radialGradient id="candleOuterHaloG"><stop stop-color="#ffb553" stop-opacity=".17"/><stop offset=".55" stop-color="#f69b29" stop-opacity=".035"/><stop offset="1" stop-color="#f67a1f" stop-opacity="0"/></radialGradient>
+          <radialGradient id="candleAirTint"><stop stop-color="#ffc46f" stop-opacity=".14"/><stop offset=".48" stop-color="#ff9b37" stop-opacity=".045"/><stop offset="1" stop-color="#ff8731" stop-opacity="0"/></radialGradient>
+          <filter id="candleBlur" x="-80%" y="-70%" width="260%" height="240%"><feGaussianBlur stdDeviation="3.1"/></filter>
+          <filter id="candleEdgeBlur" x="-60%" y="-35%" width="220%" height="180%"><feGaussianBlur stdDeviation=".75"/></filter>
+          <filter id="candleHotBlur" x="-60%" y="-35%" width="220%" height="180%"><feGaussianBlur stdDeviation=".38"/></filter>
+          <filter id="candleWaxShadow" x="-25%" y="-15%" width="150%" height="135%"><feGaussianBlur stdDeviation=".48"/></filter>
+          <filter id="candleShadow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="4.3"/></filter>
         </defs>
-        <g class="smoke"><path d="M60 92 C52 76 70 66 60 50 C54 40 64 32 60 22" fill="none" stroke="#d9cfc6" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>
-        <g class="flame-g">
-          <path d="M60 14 C82 46 90 72 60 102 C30 72 38 46 60 14Z" fill="url(#flameG)"/>
-          <path class="flame-inner" d="M60 54 C72 71 73 86 60 99 C47 86 48 71 60 54Z" fill="#fff3c8"/>
+        <ellipse cx="60" cy="236" rx="53" ry="5.6" fill="#030202" opacity=".8" filter="url(#candleShadow)"/>
+        <image id="candleBodyPhoto" class="candle-body-photo" x="0" y="0" width="120" height="242" href="data:image/webp;base64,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"/>
+        <!-- Wet wax rivulets, shadows and specular highlights sit above the photographed wax texture. -->
+        <g class="candle-wet-wax" id="candleWetWax">
+          <g fill="#4a2615" opacity=".31" transform="translate(.55 .8)" filter="url(#candleWaxShadow)">
+            <path id="candleDripShadow1" d="M40 115L46 115L45 129Q43 133 41 129Z"/>
+            <path id="candleDripShadow2" d="M55 116L60 116L59 136Q57 142 55 138Z"/>
+            <path id="candleDripShadow3" d="M75 115L81 115L79 125Q78 130 76 126Z"/>
+          </g>
+          <g id="candleWaxTrails" fill="url(#candleWaxG)" opacity=".91">
+            <path id="candleDrip1" d="M40 115L46 115L45 129Q43 133 41 129Z"/>
+            <path id="candleDrip2" d="M55 116L60 116L59 136Q57 142 55 138Z"/>
+            <path id="candleDrip3" d="M75 115L81 115L79 125Q78 130 76 126Z"/>
+          </g>
+          <g opacity=".54">
+            <path id="candleDripShine1" d="M42 119L42 125" fill="none" stroke="#fff4d2" stroke-width=".44" stroke-linecap="round"/>
+            <path id="candleDripShine2" d="M56 123L57 137" fill="none" stroke="#fff4d2" stroke-width=".4" stroke-linecap="round"/>
+            <path id="candleDripShine3" d="M76 120L77 128" fill="none" stroke="#fff4d2" stroke-width=".46" stroke-linecap="round"/>
+          </g>
+          <g id="candleMovingWax">
+            <ellipse id="candleWaxBead1" cx="43" cy="119" rx="1.25" ry="2.7" fill="url(#candleWaxG)" opacity="0"/>
+            <ellipse id="candleWaxBead2" cx="57.5" cy="121" rx="1.05" ry="2.4" fill="url(#candleWaxG)" opacity="0"/>
+            <ellipse id="candleWaxBead3" cx="78" cy="118" rx="1.45" ry="3" fill="url(#candleWaxG)" opacity="0"/>
+          </g>
+          <path id="candleWaxPool" d="M64 230.3Q66 229.4 69 230Q73 229 76 230.3Q78 231.7 76 232.4Q71 233.3 66 232.5Q62 231.6 64 230.3Z" fill="#c59b67" opacity=".39"/>
         </g>
-        <path d="M60 100 V112" stroke="#3a2a20" stroke-width="3" stroke-linecap="round"/>
-        <rect x="36" y="110" width="48" height="104" rx="8" fill="url(#waxG)"/>
-        <ellipse cx="60" cy="111" rx="24" ry="5.5" fill="#fff6e8"/>
-        <g class="wax" fill="#fff6e8">
-          <path class="drip dr1" d="M38 111 H50 V128 a6 6 0 0 1 -12 0Z"/>
-          <path class="drip dr2" d="M68 111 H80 V208 a6 6 0 0 1 -12 0Z"/>
-          <path class="drip dr3" d="M54 111 H62 V122 a4 4 0 0 1 -8 0Z"/>
-          <circle class="drop dp1" cx="74" cy="158" r="3.2"/>
-          <circle class="drop dp2" cx="44" cy="136" r="2.6"/>
+        <g class="candle-smoke" fill="none" stroke-linecap="round">
+          <path d="M58.3 108.8 C56 99 53 89 60 81 C69 71 60 62 57 53 C53 39 64 26 60 15" stroke="#ac9e92" stroke-width="6" opacity=".37" filter="url(#candleBlur)"/>
+          <path d="M58.3 108.8 C55 99 53 89 60 81 C69 71 60 62 57 53 C53 39 64 26 60 15" stroke="#e0ccc0" stroke-width="1.02" opacity=".34"/>
         </g>
-        <ellipse cx="60" cy="216" rx="44" ry="8" fill="#6d4b3a" opacity=".85"/>
-        <ellipse class="pool" cx="60" cy="214" rx="30" ry="4.5" fill="#fff0da"/>
+        <g class="candle-flame-assembly">
+          <ellipse id="candleAirGlow" cx="58.3" cy="88" rx="33" ry="30" fill="url(#candleAirTint)"/>
+          <g id="candleFlameMotion">
+            <ellipse cx="58.3" cy="80" rx="40" ry="49" fill="url(#candleOuterHaloG)"/>
+            <ellipse cx="58.3" cy="77" rx="27" ry="38" fill="url(#candleHaloG)"/>
+            <path id="candleFlameBlur" d="M58.3 50C60 66 71.8 75 71 88C70.6 99 64 108.4 58.3 109C50.6 109.2 46.5 102 46.5 93C45.5 79 56.8 64 58.3 50Z" fill="#ff9429" opacity=".66" filter="url(#candleBlur)"/>
+            <path id="candleFlameEdge" d="M58.3 50C60 66 71.8 75 71 88C70.6 99 64 108.4 58.3 109C50.6 109.2 46.5 102 46.5 93C45.5 79 56.8 64 58.3 50Z" fill="#fc821d" opacity=".76" filter="url(#candleEdgeBlur)"/>
+            <path id="candleFlameShape" d="M58.3 50C60 66 71.8 75 71 88C70.6 99 64 108.4 58.3 109C50.6 109.2 46.5 102 46.5 93C45.5 79 56.8 64 58.3 50Z" fill="url(#candleFlameG)" filter="url(#candleHotBlur)"/>
+            <path id="candleFlameCore" d="M58.3 67 C60 75 65 85 64.7 93 C64.5 99 62.7 103 58.3 103.5 C54 102.8 51.8 99 52 93 C52 85 57 75 58.3 67Z" fill="url(#candleCoreG)" opacity=".9" filter="url(#candleEdgeBlur)"/>
+            <path d="M58.3 109 C50 108 49.5 104 50.8 100 C51.5 96 53.6 97 55 99 Q58.3 102 62 99 C65.2 97 66.5 100 66.3 104 C65.2 108 61 109 58.3 109Z" fill="url(#candleBlueG)" opacity=".74"/>
+          </g>
+        </g>
       </svg>
       <div class="candle-text">я рядом</div>
     </div>
-    <div class="candle-hint">коснись, чтобы задуть</div>
+    <div class="candle-actions">
+      <button id="candleMotionPermission" type="button" hidden>Разрешить реакцию на движение телефона</button>
+      <p class="candle-hint" id="candleHint" aria-live="polite">коснись, чтобы задуть</p>
+      <button id="candleBlow" type="button">Задуть свечу</button>
+    </div>
   </div>
   <canvas id="fireworks" aria-hidden="true"></canvas>
 
@@ -490,7 +584,7 @@
       <p class="hint">День, с которого я считаю своё счастье</p>
       <form id="loginForm" autocomplete="off" novalidate>
         <label class="sr-only" for="dateInput">Дата в формате день, месяц, год или ласковые слова</label>
-        <input id="dateInput" class="date-input" type="text" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" value="__.__.____" placeholder="__.__.____">
+        <input id="dateInput" class="date-input" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" value="__.__.____" placeholder="__.__.____">
         <button class="btn btn-primary enter" id="loginButton" type="button">Войти <span aria-hidden="true">♡</span></button>
         <p class="gate-msg" id="gateMsg" role="status" aria-live="polite"></p>
       </form>
@@ -823,23 +917,123 @@
 
     /* Фразы для кнопок «Если тебе…». Нажатие показывает случайную фразу, не повторяясь. Добавляй свои в конец списка. */
     const SAD = [
-      'Всё пройдёт. А я всё это время рядом.','Ты справлялась с вещами и потруднее. Я горжусь тобой.','Можно ничего не объяснять. Просто знай, что ты у меня есть.','Грустить — нормально. Ты не обязана быть сильной каждую минуту.','Иди сюда. Я мысленно уже обнимаю тебя.','Ты важнее любого плохого дня.','Один шаг за раз. Сегодня достаточно просто дышать.','Если нужно — поплачь. Потом станет легче, обещаю.','Ты — самое светлое, что есть в моей жизни. Тучи уйдут.','Завтра будет мягче, чем сегодня.','Выпей чего-нибудь тёплого, укройся пледом. Я с тобой.','Ты не одна. Никогда. Запомни это.','Мне можно рассказать всё. Я выслушаю.','Ты умеешь так много. Просто сейчас тебе нужен отдых.','Плохие дни — это просто дни. Ты — навсегда.','Я верю в тебя больше, чем ты сама в этот момент.','Ты заслуживаешь только самого хорошего.','Давай отложим все дела мира. Сейчас важна только ты.','Я рядом. Даже если далеко.','Что бы ни случилось, ты остаёшься самой лучшей.','Твоя улыбка стоит того, чтобы её вернуть. Я постараюсь.','Тебе не нужно быть идеальной. Ты и так мой человек.','Всё наладится. А если нет — мы вместе найдём выход.','Дыши глубже. Вдох — и медленный выдох. Вот так.','Ты уже сделала достаточно. Теперь можно просто побыть.','Я скучаю по твоей улыбке. Давай её вернём.','После самой тёмной ночи всё равно приходит рассвет.','Ты — человек, ради которого хочется стараться.','Я не волшебник, но обниму так, что станет теплее.','Ты сильнее, чем думаешь. И мягче, чем показываешь. Мне нравится и то, и другое.','Позволь мне позаботиться о тебе. Хотя бы сегодня.','Если мир сегодня слишком шумный, спрячься у меня.','Ты — моё любимое «всё хорошо».','Что-нибудь вкусное и тёплый плед — и мы победим этот день.','Ты не обязана никому ничего доказывать. Особенно сегодня.','Я люблю тебя в любом настроении.'
+      'Всё пройдёт. А я всё это время рядом.','Ты справлялась с вещами и потруднее. Я горжусь тобой.','Можно ничего не объяснять. Просто знай, что ты у меня есть.','Грустить — нормально. Ты не обязана быть сильной каждую минуту.','Иди сюда. Я мысленно уже обнимаю тебя.','Ты важнее любого плохого дня.','Один шаг за раз. Сегодня достаточно просто дышать.','Если нужно — поплачь. Потом станет легче, обещаю.','Ты — самое светлое, что есть в моей жизни. Тучи уйдут.','Завтра будет мягче, чем сегодня.','Выпей чего-нибудь тёплого, укройся пледом. Я с тобой.','Ты не одна. Никогда. Запомни это.','Мне можно рассказать всё. Я выслушаю.','Ты умеешь так много. Просто сейчас тебе нужен отдых.','Плохие дни — это просто дни. Ты — навсегда.','Я верю в тебя больше, чем ты сама в этот момент.','Ты заслуживаешь только самого хорошего.','Давай отложим все дела мира. Сейчас важна только ты.','Я рядом. Даже если далеко.','Что бы ни случилось, ты остаёшься самой лучшей.','Твоя улыбка стоит того, чтобы её вернуть. Я постараюсь.','Тебе не нужно быть идеальной. Ты и так мой человек.','Всё наладится. А если нет — мы вместе найдём выход.','Дыши глубже. Вдох — и медленный выдох. Вот так.','Ты уже сделала достаточно. Теперь можно просто побыть.','Я скучаю по твоей улыбке. Давай её вернём.','После самой тёмной ночи всё равно приходит рассвет.','Ты — человек, ради которого хочется стараться.','Я не волшебник, но обниму так, что станет теплее.','Ты сильнее, чем думаешь. И мягче, чем показываешь. Мне нравится и то, и другое.','Позволь мне позаботиться о тебе. Хотя бы сегодня.','Если мир сегодня слишком шумный, спрячься у меня.','Ты — моё любимое «всё хорошо».','Что-нибудь вкусное и тёплый плед — и мы победим этот день.','Ты не обязана никому ничего доказывать. Особенно сегодня.','Я люблю тебя в любом настроении.',
+      "Юль, сегодня можно быть совсем не в порядке. Моя любовь от этого не станет меньше.",
+      "Если тебе тяжело даже найти слова, я пойму. Можем просто помолчать.",
+      "Твоя ценность не зависит от того, сколько ты успела сделать за день.",
+      "Я не прошу тебя улыбаться ради меня. Хочу, чтобы тебе по-настоящему стало легче.",
+      "Представь, что я принёс тебе чай, сел рядом и никуда не тороплюсь.",
+      "Давай сегодня будем добрее к тебе, чем вчера. Ты этого заслуживаешь.",
+      "Иногда день не получается. Но это ничего не говорит о том, какая ты замечательная.",
+      "Если захочешь выговориться, мне интересно услышать даже самые маленькие подробности.",
+      "Мне бы хотелось укрыть тебя от всего, что сегодня испортило настроение.",
+      "Не обязательно искать свет сразу. Можно немного отдохнуть в тишине.",
+      "Не вини себя за то, что устала. Даже самым любимым людям нужен отдых.",
+      "Пусть сегодня твоей единственной задачей будет немного позаботиться о себе.",
+      "Я буду любить тебя и в дни, когда ты сама забываешь, за что себя любить.",
+      "Не нужно скрывать от меня слёзы. Ты можешь чувствовать всё, что чувствуешь.",
+      "Хочешь, сегодня пусть будет вечер без сложных разговоров и больших решений?",
+      "Твоё маленькое «мне тяжело» для меня важнее тысячи чужих слов.",
+      "Сделай глоток воды, устройся поудобнее. Остальное может немного подождать.",
+      "Я вижу в тебе столько хорошего, даже когда у тебя нет сил замечать это самой.",
+      "Пусть этот день закончится чашкой чего-нибудь вкусного и ощущением, что тебя любят.",
+      "Моя хорошая, не торопи себя. Я хочу быть рядом не только в счастливые дни."
     ];
     const SORRY = [
-      'Я не специально. Правда.','Мне очень жаль. Прости меня.','Прости, что расстроил тебя. Это последнее, чего я хотел.','Я виноват. И не хочу, чтобы ты грустила из-за меня.','Давай поговорим? Я готов слушать и не перебивать.','Ты важнее моей правоты.','Прости за мои слова и за мои паузы.','Я всё понял. Спасибо, что ты терпеливая.','Обещаю стараться лучше. Честно.','Мне плохо, когда тебе плохо из-за меня.','Скажи, что мне сделать, чтобы ты улыбнулась?','Я не хочу ссориться. Я хочу быть с тобой на одной стороне.','Прости, что не понял сразу. Я учусь.','Ты — моё любимое «мы». Не хочу, чтобы оно болело.','Если нужно время — я подожду. Но я рядом.','Я люблю тебя, даже когда ты на меня сердишься. Особенно — когда у тебя такие сердитые глаза.','Мне очень не хватает твоего тёплого тона.','Я ошибся. Ты не виновата.','Ты вправе обижаться. Но, пожалуйста, не отдаляйся.','Я принесу тебе чего-нибудь вкусного. Творожный торт подойдёт для примирения?','Давай начнём этот день заново.','Прости. Пожалуйста. Ещё раз прости.','Ты слишком дорога мне, чтобы позволить глупости нас разделить.','Я услышал тебя. Правда. И мне жаль.','Обними меня — и давай забудем плохое.','Я не идеальный, но я точно твой.','Ты имеешь право злиться. А я имею право любить тебя дальше.','Давай я сначала обниму, а потом объясню?','Мне стыдно. Хочу всё исправить.','Ты — лучшее, что у меня есть. Прости, что я об этом забыл на минуту.','Я больше так не буду. Пожалуйста, улыбнись.','Скажи мне, и я всё сделаю. Только не молчи надолго.'
+      'Я не специально. Правда.','Мне очень жаль. Прости меня.','Прости, что расстроил тебя. Это последнее, чего я хотел.','Я виноват. И не хочу, чтобы ты грустила из-за меня.','Давай поговорим? Я готов слушать и не перебивать.','Ты важнее моей правоты.','Прости за мои слова и за мои паузы.','Я всё понял. Спасибо, что ты терпеливая.','Обещаю стараться лучше. Честно.','Мне плохо, когда тебе плохо из-за меня.','Скажи, что мне сделать, чтобы ты улыбнулась?','Я не хочу ссориться. Я хочу быть с тобой на одной стороне.','Прости, что не понял сразу. Я учусь.','Ты — моё любимое «мы». Не хочу, чтобы оно болело.','Если нужно время — я подожду. Но я рядом.','Я люблю тебя, даже когда ты на меня сердишься. Особенно — когда у тебя такие сердитые глаза.','Мне очень не хватает твоего тёплого тона.','Я ошибся. Ты не виновата.','Ты вправе обижаться. Но, пожалуйста, не отдаляйся.','Я принесу тебе чего-нибудь вкусного. Творожный торт подойдёт для примирения?','Давай начнём этот день заново.','Прости. Пожалуйста. Ещё раз прости.','Ты слишком дорога мне, чтобы позволить глупости нас разделить.','Я услышал тебя. Правда. И мне жаль.','Обними меня — и давай забудем плохое.','Я не идеальный, но я точно твой.','Ты имеешь право злиться. А я имею право любить тебя дальше.','Давай я сначала обниму, а потом объясню?','Мне стыдно. Хочу всё исправить.','Ты — лучшее, что у меня есть. Прости, что я об этом забыл на минуту.','Я больше так не буду. Пожалуйста, улыбнись.','Скажи мне, и я всё сделаю. Только не молчи надолго.',
+      "Юль, мне жаль, что я заставил тебя почувствовать себя плохо. Это важно для меня.",
+      "Я хочу понять, что именно тебя задело, а не просто попросить забыть об этом.",
+      "Моё намерение не отменяет того, что тебе было больно. Прости.",
+      "Если ты пока не готова говорить, я уважаю это. Поговорим, когда захочешь.",
+      "Тебе не нужно принимать мои извинения сразу. Я понимаю, что это требует времени.",
+      "Я не хочу искать оправдания. Мне хочется сделать выводы и поступить лучше.",
+      "Спасибо, что можешь говорить со мной честно, даже если мне непросто это услышать.",
+      "Мне важно, чтобы рядом со мной тебе не приходилось прятать свои чувства.",
+      "Я постараюсь не просто пообещать, а показать поступками, что услышал тебя.",
+      "Давай я сначала попробую понять твою сторону, а потом расскажу о своей.",
+      "Я мог быть внимательнее к тебе. Очень хочу научиться замечать такие моменты.",
+      "Ты не обязана первой идти на примирение. Я тоже могу сделать шаг навстречу.",
+      "Прости, если мои слова прозвучали грубее, чем я хотел. Я должен был подумать.",
+      "Я дорожу твоим доверием и понимаю, что одних красивых слов бывает мало.",
+      "Мне хочется вернуть тебе спокойствие, а не выиграть спор.",
+      "Я не прошу делать вид, будто ничего не случилось. Хочу вместе разобраться.",
+      "Если бы мы сейчас были рядом, я бы спросил, можно ли взять тебя за руку.",
+      "Мне дорога наша близость, поэтому я хочу решать проблемы, а не замалчивать их.",
+      "Я хочу быть человеком, с которым тебе легко говорить о неприятном.",
+      "Я люблю тебя, Юль. И хочу, чтобы это чувствовалось в моих поступках."
     ];
     const MISS = [
-      'Я тоже скучаю. Просто не всегда успеваю сказать.','Каждое «скоро увидимся» уже греет.','Закрой глаза — я совсем рядом.','Расстояние — это просто цифры. Ты у меня в мыслях всегда.','Мне не хватает твоего смеха.','Я думаю о тебе чаще, чем признаюсь.','Давай скажем друг другу «спокойной ночи» мысленно. Я уже сказал.','Ты — первое, о чём я думаю утром.','Я скучаю по тому, как ты на меня смотришь.','Ещё чуть-чуть — и я снова обниму тебя.','Мне нужно всего лишь твоё «привет».','Я слышу твой голос, когда читаю твои сообщения.','Скучать — значит любить так, что места не хватает.','В любой точке мира я знаю, где мой дом: там, где ты.','Хочу снова сидеть рядом и ничего не говорить.','Напиши мне. Мне хватит одного слова.','Ты — моя любимая тоска и моё любимое счастье.','Мне не хватает тебя на каждый день.','Скоро мы наговоримся обо всём на свете.','Я мысленно держу тебя за руку.','Мне хочется показывать тебе всё красивое, что я вижу.','Каждый день без тебя — это просто очередь до встречи.','Я загадал, чтобы время шло быстрее. Пока не работает.','Любая песня сейчас — про тебя.','Ты — мой самый любимый человек, и мне тебя не хватает.','Мне нужны твои объятия, как воздух.','Подожди ещё немножко. Я уже иду к тебе мыслями.','Я скучаю по нашим глупым разговорам.','Ты — мой уют, даже когда тебя нет рядом.','Давай встретимся хотя бы во сне.'
+      'Я тоже скучаю. Просто не всегда успеваю сказать.','Каждое «скоро увидимся» уже греет.','Закрой глаза — я совсем рядом.','Расстояние — это просто цифры. Ты у меня в мыслях всегда.','Мне не хватает твоего смеха.','Я думаю о тебе чаще, чем признаюсь.','Давай скажем друг другу «спокойной ночи» мысленно. Я уже сказал.','Ты — первое, о чём я думаю утром.','Я скучаю по тому, как ты на меня смотришь.','Ещё чуть-чуть — и я снова обниму тебя.','Мне нужно всего лишь твоё «привет».','Я слышу твой голос, когда читаю твои сообщения.','Скучать — значит любить так, что места не хватает.','В любой точке мира я знаю, где мой дом: там, где ты.','Хочу снова сидеть рядом и ничего не говорить.','Напиши мне. Мне хватит одного слова.','Ты — моя любимая тоска и моё любимое счастье.','Мне не хватает тебя на каждый день.','Скоро мы наговоримся обо всём на свете.','Я мысленно держу тебя за руку.','Мне хочется показывать тебе всё красивое, что я вижу.','Каждый день без тебя — это просто очередь до встречи.','Я загадал, чтобы время шло быстрее. Пока не работает.','Любая песня сейчас — про тебя.','Ты — мой самый любимый человек, и мне тебя не хватает.','Мне нужны твои объятия, как воздух.','Подожди ещё немножко. Я уже иду к тебе мыслями.','Я скучаю по нашим глупым разговорам.','Ты — мой уют, даже когда тебя нет рядом.','Давай встретимся хотя бы во сне.',
+      "Юль, иногда я открываю наш разговор просто потому, что хочется побыть ближе к тебе.",
+      "Когда вижу что-нибудь смешное, сразу думаю, как бы ты на это отреагировала.",
+      "Я бы сейчас с удовольствием прошёлся с тобой без всякой цели и никуда не спешил.",
+      "Хочется проснуться рядом, посмотреть на тебя и сказать самое обычное «доброе утро».",
+      "Знаешь, мне не хватает не только больших моментов. Даже мелочи с тобой особенные.",
+      "Иногда так хочется услышать твоё «ну что ты там?» вместо звуков уведомлений.",
+      "Наши часы показывают разное время, но с тобой мой день всегда становится лучше.",
+      "Пожалуй, моя любимая часть дня — момент, когда мы наконец можем поговорить.",
+      "Мне хочется, чтобы однажды мы могли вместе решать даже вопрос, что приготовить на ужин.",
+      "Представь, что я уже послал тебе объятие через все километры между нами.",
+      "Я собираю в голове маленькие планы для наших будущих встреч.",
+      "Как же приятно будет однажды сказать тебе «до встречи» и увидеться совсем скоро.",
+      "Если бы можно было отправить голосом тепло, ты бы сейчас точно согрелась.",
+      "Расстояние не мешает мне замечать, как сильно ты радуешь меня каждый день.",
+      "Я скучаю по возможности рассмешить тебя именно в тот момент, когда ты не ждёшь.",
+      "Мне нравится думать, что сейчас мы смотрим на одно и то же небо.",
+      "Не хватает обычной прогулки с тобой, когда можно долго держаться за руки.",
+      "У меня для тебя накопилось столько нежности, что одного сообщения уже мало.",
+      "Пусть этот маленький сайт побудет моим объятием, пока я не могу обнять тебя сам.",
+      "Я скучаю по тебе не только вечером. Иногда прямо посреди самого обычного дня."
     ];
     const SLEEP = [
-      'Закрой глаза. Я рядом.','Подумай о чём-нибудь очень тёплом. Например, обо мне.','Глубокий вдох, медленный выдох. Всё остальное подождёт до утра.','Пусть тебе приснится самое доброе место на свете.','Все дела завтра. Сегодня — только отдых.','Я мысленно подоткнул тебе одеяло.','Считай не овец, а причины, по которым ты чудесная. Не успеешь досчитать — заснёшь.','Свежий душ уже был? Значит, пора в самые мягкие объятия — в подушку.','Ты сделала достаточно за этот день. Можно выключить мир.','Спи, моя хорошая. Я скоро буду в твоих мыслях.','Пусть сегодня будет тихо, тепло и спокойно.','Если мысли шумят — положи их в воображаемую шкатулку до утра.','Утро будет добрее, чем кажется ночью.','Представь, что мы лежим рядом и слушаем дождь.','Твоё место — в самом уютном сне.','Расслабь плечи. Расслабь лицо. Улыбнись чуть-чуть.','Я желаю тебе самых нежных снов.','Ты — моё последнее «люблю» перед сном и первое — утром.','Звёзды уже дежурят у твоего окна.','Спокойной ночи. Я люблю тебя.','Ты не одна в этой тишине. Я думаю о тебе.','Тихо-тихо. Ночь на твоей стороне.','Чем темнее за окном, тем ярче звёзды. Спи спокойно.','Пусть твоя подушка будет прохладной, а одеяло — тёплым.','Я посторожу твой сон. Из своих мыслей.','Завтра нас ждёт новый день. А сегодня — сладкие сны.','Выдохни. Ты в безопасности.','Если не спится — просто напиши мне. Я не против.','Сладких снов, красавица.','Сон — лучший подарок себе. Сделай его.','Давай придумаем что-то хорошее на завтра и пойдём спать с улыбкой.','Спи крепко. Я рядом.'
+      'Закрой глаза. Я рядом.','Подумай о чём-нибудь очень тёплом. Например, обо мне.','Глубокий вдох, медленный выдох. Всё остальное подождёт до утра.','Пусть тебе приснится самое доброе место на свете.','Все дела завтра. Сегодня — только отдых.','Я мысленно подоткнул тебе одеяло.','Считай не овец, а причины, по которым ты чудесная. Не успеешь досчитать — заснёшь.','Свежий душ уже был? Значит, пора в самые мягкие объятия — в подушку.','Ты сделала достаточно за этот день. Можно выключить мир.','Спи, моя хорошая. Я скоро буду в твоих мыслях.','Пусть сегодня будет тихо, тепло и спокойно.','Если мысли шумят — положи их в воображаемую шкатулку до утра.','Утро будет добрее, чем кажется ночью.','Представь, что мы лежим рядом и слушаем дождь.','Твоё место — в самом уютном сне.','Расслабь плечи. Расслабь лицо. Улыбнись чуть-чуть.','Я желаю тебе самых нежных снов.','Ты — моё последнее «люблю» перед сном и первое — утром.','Звёзды уже дежурят у твоего окна.','Спокойной ночи. Я люблю тебя.','Ты не одна в этой тишине. Я думаю о тебе.','Тихо-тихо. Ночь на твоей стороне.','Чем темнее за окном, тем ярче звёзды. Спи спокойно.','Пусть твоя подушка будет прохладной, а одеяло — тёплым.','Я посторожу твой сон. Из своих мыслей.','Завтра нас ждёт новый день. А сегодня — сладкие сны.','Выдохни. Ты в безопасности.','Если не спится — просто напиши мне. Я не против.','Сладких снов, красавица.','Сон — лучший подарок себе. Сделай его.','Давай придумаем что-то хорошее на завтра и пойдём спать с улыбкой.','Спи крепко. Я рядом.',
+      "Юль, пора дать глазам отдохнуть. Пусть экран погаснет, а мысли станут тише.",
+      "Сегодня не нужно решать завтрашние проблемы. Оставь их утреннему свету.",
+      "Мысленно положи голову мне на плечо. Можно ни о чём не разговаривать.",
+      "Если сон не приходит сразу, не сердись на себя. Просто удобно устройся.",
+      "Представь тихий вечер у моря, где волны спокойно шуршат у берега.",
+      "Моя хорошая, укройся потеплее и разреши себе немного ничего не делать.",
+      "Пусть всё важное за сегодня сохранится в памяти, а лишнее забудется до утра.",
+      "Мне хочется поцеловать тебя в лоб и пожелать самой уютной ночи.",
+      "Если мысли возвращаются, представь, как они медленно уплывают по реке.",
+      "Не переживай о том, который уже час. Сейчас можно просто отдыхать.",
+      "Давай представим маленький домик в лесу, где горит тёплый свет и за окном звёзды.",
+      "Пусть ночью тебе будет не нужно никуда бежать и никому ничего доказывать.",
+      "Попробуй ненадолго отпустить телефон и прислушаться к тишине вокруг.",
+      "Я хочу, чтобы завтра ты проснулась с ощущением, что тебя любят. Потому что это так.",
+      "Пусть этот вечер закончится мягко, без лишних мыслей и спешки.",
+      "Представь, как я тихо шепчу: «Спокойной ночи, любимая».",
+      "Пусть под одеялом будет уютнее, чем во всём остальном мире.",
+      "Можешь не отвечать на это сообщение. Просто закрывай глазки, моя радость.",
+      "Я надеюсь, тебе приснится что-нибудь, от чего захочется улыбнуться утром.",
+      "Люблю тебя, соня. Остальные наши разговоры продолжим после хорошего отдыха."
     ];
     /* Подписи под большим сердцем в конце (меняются при каждом нажатии) */
     const HEART_SIGNS = [
       'Это сердце бьётся для тебя.','Каждый удар — «люблю».','Ты слышишь? Это я думаю о тебе.','Ещё! Оно только разогналось.','Для тебя — хоть до небес.','Ты моя самая любимая причина улыбаться.','Нажимай, сколько захочешь. Любви хватит.','Моё сердце давно уже у тебя.','Ты — мой дом.','С тобой всё становится лучше.','Люблю до звёзд и обратно.','Спасибо, что ты рядом.'
     ];
     const ANGRY = [
-      'Я выдержу твою злость. Я никуда не денусь.','Скажи, что не так. Я слушаю.','Ты имеешь право злиться.','Дыши. Я рядом.','Я не буду спорить. Я буду рядом.','Давай обнимемся?','Можешь высказать всё. Я не обижусь.','Твоя злость — не конец света. И не конец нас.','Сначала выдохни, потом я выслушаю до конца.','Я не убегу, что бы ты ни сказала.','Злись на меня, сколько нужно. Я всё равно люблю тебя.','Я постараюсь понять, а не оправдываться.','Если нужно покричать — кричи. Я подожду.','Ты важнее любого спора.','Мне важнее твоё состояние, чем моя правота.','Расскажи, что тебя задело. Мне правда важно.','Я здесь. Без «но» и без «зато».','Дай себе минуту. Потом поговорим — спокойно, вдвоём.','Ты можешь быть любой — я выбираю тебя в любом настроении.','Хочешь — помолчим. Хочешь — поговорим. В любом случае я рядом.','Не держи в себе. Отдай мне часть злости — я подержу.','Мы с тобой на одной стороне. Даже когда ссоримся.','Я не воюю с тобой. Я воюю за нас.','Мне не страшно твоё «злюсь». Мне страшно тебя потерять.','Хорошо, я виноват. Давай решим, как исправить.','Я услышал. Дай мне минутку, чтобы осознать.','Чем помочь прямо сейчас? Водой, пледом, тишиной?','Твои чувства настоящие. Я их уважаю.','Пожалуйста, не бойся говорить мне правду.','Твоя злость — не про «я плохой», а про «мне тяжело». Я это понимаю.','Давай договоримся: сначала обнимаемся, потом разбираемся.','Ты — моя любимая, даже когда сердитая. Особенно когда нахмуренная.','Остынем вместе, а потом всё спокойно обсудим.','Все бури проходят. А мы остаёмся.','Хочешь, я просто посижу рядом и молча подержу за руку?','Я люблю тебя. Это не изменится от одной ссоры.','Хочешь творожный торт на мирные переговоры?'
+      'Я выдержу твою злость. Я никуда не денусь.','Скажи, что не так. Я слушаю.','Ты имеешь право злиться.','Дыши. Я рядом.','Я не буду спорить. Я буду рядом.','Давай обнимемся?','Можешь высказать всё. Я не обижусь.','Твоя злость — не конец света. И не конец нас.','Сначала выдохни, потом я выслушаю до конца.','Я не убегу, что бы ты ни сказала.','Злись на меня, сколько нужно. Я всё равно люблю тебя.','Я постараюсь понять, а не оправдываться.','Если нужно покричать — кричи. Я подожду.','Ты важнее любого спора.','Мне важнее твоё состояние, чем моя правота.','Расскажи, что тебя задело. Мне правда важно.','Я здесь. Без «но» и без «зато».','Дай себе минуту. Потом поговорим — спокойно, вдвоём.','Ты можешь быть любой — я выбираю тебя в любом настроении.','Хочешь — помолчим. Хочешь — поговорим. В любом случае я рядом.','Не держи в себе. Отдай мне часть злости — я подержу.','Мы с тобой на одной стороне. Даже когда ссоримся.','Я не воюю с тобой. Я воюю за нас.','Мне не страшно твоё «злюсь». Мне страшно тебя потерять.','Хорошо, я виноват. Давай решим, как исправить.','Я услышал. Дай мне минутку, чтобы осознать.','Чем помочь прямо сейчас? Водой, пледом, тишиной?','Твои чувства настоящие. Я их уважаю.','Пожалуйста, не бойся говорить мне правду.','Твоя злость — не про «я плохой», а про «мне тяжело». Я это понимаю.','Давай договоримся: сначала обнимаемся, потом разбираемся.','Ты — моя любимая, даже когда сердитая. Особенно когда нахмуренная.','Остынем вместе, а потом всё спокойно обсудим.','Все бури проходят. А мы остаёмся.','Хочешь, я просто посижу рядом и молча подержу за руку?','Я люблю тебя. Это не изменится от одной ссоры.','Хочешь творожный торт на мирные переговоры?',
+      "Юль, если я тебя разозлил, я хочу сначала услышать, что произошло.",
+      "Ты можешь не соглашаться со мной. Нам не обязательно думать одинаково обо всём.",
+      "Если разговор сейчас только сильнее злит, давай возьмём небольшую паузу.",
+      "Я не хочу заставлять тебя успокаиваться по команде. Давай выберем удобный тебе момент.",
+      "Мне хочется услышать не только слова, но и чувство, которое за ними стоит.",
+      "Расскажи, чего тебе сейчас не хватает: понимания, тишины или просто поддержки.",
+      "Ты можешь попросить меня остановиться и дать тебе немного пространства.",
+      "Если я неправильно понял тебя, поправь меня. Мне важнее понять, чем спорить.",
+      "Не хочется превращать наш разговор в соревнование. Давай попробуем найти решение.",
+      "Я не считаю тебя хуже оттого, что у тебя сегодня сердитое настроение.",
+      "Иногда за минуту говорится то, о чём потом долго жалеют. Давай не будем торопиться.",
+      "Даже в непростом разговоре я хочу относиться к тебе бережно.",
+      "Хочешь, сначала расскажешь свою версию, а я просто послушаю?",
+      "Я могу ошибаться. И мне важно замечать это, когда ты говоришь со мной.",
+      "Если тебе нужен перерыв, возьми его. Мы можем вернуться к разговору позже.",
+      "Нам не обязательно решить всё за пять минут. Главное — понять друг друга.",
+      "Я не хочу отвечать на резкие слова ещё более резкими. Мы слишком дороги друг другу.",
+      "Можно быть сердитой и любимой одновременно. Одно другого не отменяет.",
+      "Давай представим, что проблема перед нами, а не между нами.",
+      "Когда захочешь, поговорим и найдём то решение, с которым нам обоим лучше."
     ];
     SAD.push('Ты не обязана быть бодрой. Просто будь собой.','Сегодняшняя грусть не отменяет того, какая ты чудесная.','Знаешь, сколько всего хорошего у тебя впереди? Я точно знаю.','Позволь себе отдохнуть. Мир переживёт один день без твоих подвигов.','Моя любимая девочка. Всё будет хорошо.','Я с тобой — сейчас, завтра и всегда.','Если сил нет — не надо. Я посильнее.','Ты не одна ни в этих слезах, ни в этой тишине.','Хочешь — поделись. Хочешь — просто помолчим вместе.','Давай сегодня только мягкие вещи: плед, чай, любимая музыка и я.','Ты проходила через плохое и раньше — и каждый раз становилась ещё сильнее.','Я не знаю всех слов, но знаю: ты — самая светлая.','Что бы ни случилось, ты остаёшься самой дорогой для меня.');
     SORRY.push('Прости за всё, что заставило тебя грустить.','Я понимаю, почему тебе обидно. И мне очень жаль.','Ты не придумываешь. Твои чувства важны.','Мне надо было подумать, прежде чем говорить.','Давай я сначала послушаю, а потом исправлюсь.','Мне больно, что я сделал тебе больно.','Ты у меня одна. Я не хочу тебя обижать.','Я не хотел, чтобы так вышло. Правда-правда.','Скажи, как мне загладить вину? Я придумаю что-нибудь милое.','Я исправлюсь. Не обещаю быть идеальным, но обещаю стараться.','Не отдаляйся, пожалуйста. Я здесь и готов всё обсудить.','Я люблю тебя. И это главное, что я хочу, чтобы ты знала.');
@@ -908,6 +1102,14 @@
       ["Холод и Апатия", "zarazA", "Про то, как с тобой любая серость становится яркой."],
       ["Секс и виски, кокс карибский", "Loc Dog", "Для самых дерзких вечеров, о которых знаем только мы."]
     ];
+    const TRACK_FAV_KEY = 'our_little_story_track_favorites_v1';
+    // Название + исполнитель, а не порядковый номер: избранное сохраняется при добавлении новых песен.
+    const trackId = t => JSON.stringify([t.t, t.a]);
+    let trackFavorites = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(TRACK_FAV_KEY) || '[]');
+      if (Array.isArray(saved)) trackFavorites = new Set(saved.filter(id => typeof id === 'string'));
+    } catch (_) {}
     const ytLink = (title, artist) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(artist + ' ' + title);
     const HEART_FINAL = 'Теперь оно твоё. Навсегда. ❤️ С любовью, твой.';
 
@@ -956,10 +1158,27 @@
     const nParticles = () => innerWidth < 620 ? 26 : 44;
     const BUILDERS = {
       none(L) {
-        const glyphs = ['♡','♥','♡','❤','✦','♥'], colors = ['rgba(233,174,189,','rgba(217,189,139,','rgba(196,170,230,','rgba(255,205,215,'];
+        // Векторные фигурки не зависят от emoji-шрифтов iOS и других устройств.
+        const heartPath = 'M12 21C10.7 19.9 2 14 2 7.8C2 4.7 4.5 2.8 7.3 2.8C9.4 2.8 11 4 12 5.7C13 4 14.6 2.8 16.7 2.8C19.5 2.8 22 4.7 22 7.8C22 14 13.3 19.9 12 21Z';
+        const glyphs = ['outline','filled','outline','filled','star','filled'], colors = ['rgba(233,174,189,','rgba(217,189,139,','rgba(196,170,230,','rgba(255,205,215,'];
         for (let i = 0; i < nParticles(); i++) {
           const e = document.createElement('span'), size = rnd(9, 42), depth = size / 42, alpha = rnd(.14, .34) * (1.2 - depth * .55);
-          e.className = 'float-heart'; e.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+          e.className = 'float-heart';
+          e.setAttribute('aria-hidden', 'true');
+          const glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('focusable', 'false');
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', glyph === 'star' ? 'M12 1L14.9 9.1L23 12L14.9 14.9L12 23L9.1 14.9L1 12L9.1 9.1Z' : heartPath);
+          path.setAttribute('fill', glyph === 'outline' ? 'none' : 'currentColor');
+          if (glyph === 'outline') {
+            path.setAttribute('stroke', 'currentColor');
+            path.setAttribute('stroke-width', '1.7');
+            path.setAttribute('stroke-linejoin', 'round');
+          }
+          svg.appendChild(path);
+          e.appendChild(svg);
           e.style.cssText = `--left:${rnd(0,100).toFixed(1)}%;--size:${size.toFixed(1)}px;--duration:${rnd(16,36).toFixed(1)}s;--delay:${(-rnd(0,36)).toFixed(1)}s;--drift:${rnd(-80,80).toFixed(0)}px;--rot:${rnd(-32,32).toFixed(0)}deg;--color:${colors[Math.floor(Math.random()*colors.length)]}${alpha.toFixed(2)});--blur:${size>30?rnd(1,2.6).toFixed(1):0}px`;
           L.appendChild(e);
         }
@@ -1064,10 +1283,23 @@
           parts.push({ sx, sy, tx, ty, nx: -dy/len, ny: dx/len, swirl: rnd(-.28,.28)*len, delay: Math.random()*650/speed, dur: (1250+Math.random()*320)/speed,
             r: (.9+Math.random()*1.7)*sizeK*(k===1?1.1:1), a: .55+Math.random()*.45, ph: Math.random()*6.28, sp: sprites[Math.random()<.68?0:(Math.random()<.6?1:2)] });
         }
-        let start = performance.now(), skipped = false, raf = 0, capShown = false;
-        intro.addEventListener('pointerdown', () => { skipped = true; }, { once: true });
+        let start = performance.now(), skipped = false, raf = 0, capShown = false, finished = false, fallback = 0;
+        const skipIntro = () => { skipped = true; };
+        intro.addEventListener('pointerdown', skipIntro, { once: true });
         const easeOut = x => 1 - Math.pow(1 - x, 3);
+        function finish() {
+          if (finished) return; finished = true;
+          clearTimeout(fallback); cancelAnimationFrame(raf);
+          intro.removeEventListener('pointerdown', skipIntro);
+          intro.classList.add('hide'); caption.classList.remove('show'); resolve();
+        }
+        // Даже если отрисовка не работает в предварительном просмотре, дверь не зависнет.
+        fallback = setTimeout(finish, T_END + 1000);
         function frame(now) {
+          if (finished) return;
+          try { drawFrame(now); } catch (_) { finish(); }
+        }
+        function drawFrame(now) {
           let e = now - start;
           if (skipped) { skipped = false; if (e < T_BURST) { start = now - T_BURST; e = T_BURST; } }
           ctx.clearRect(0,0,W,H); ctx.globalCompositeOperation = 'lighter';
@@ -1087,7 +1319,7 @@
           }
           ctx.globalAlpha = 1;
           if (e < T_END) { raf = requestAnimationFrame(frame); return; }
-          cancelAnimationFrame(raf); intro.classList.add('hide'); caption.classList.remove('show'); resolve();
+          finish();
         }
         raf = requestAnimationFrame(frame);
       });
@@ -1106,13 +1338,12 @@
     const hideMsg = () => gateMsg.classList.remove('show');
     function shake() { input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake'); }
     const LETTERS = /[A-Za-zА-Яа-яЁё]/;
-    input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) e.preventDefault(); });
-    input.addEventListener('input', () => {
+    input.addEventListener('input', e => {
       hideMsg(); const raw = input.value;
       if (freeMode) { if (raw.trim() === '') { freeMode = false; digits = ''; input.classList.remove('free'); renderMask(); } return; }
       if (LETTERS.test(raw)) { freeMode = true; input.classList.add('free'); input.value = raw.replace(/[_.]/g, ''); return; }
       let nd = raw.replace(/\D/g, '').slice(0, 8);
-      if (nd.length === digits.length && raw.length < prevRender.length) nd = digits.slice(0, -1);
+      if (nd === digits && raw.length < prevRender.length && /^delete/.test(e.inputType || '')) nd = digits.slice(0, -1);
       digits = nd; renderMask();
     });
     input.addEventListener('paste', e => {
@@ -1132,9 +1363,12 @@
     ];
     const DOOR = ' Но дверь открывается только датой ✨ Подумай, с какого дня я считаю своё счастье.';
     function attempt() {
-      if (busy) return;
+      if (busy || !gate.classList.contains('visible')) return;
+      const visibleValue = input.value.trim();
+      const entered = visibleValue.replace(/\D/g, '');
       if (!freeMode) {
-        if (digits === PASS) { success(); return; }
+        digits = entered;
+        if (!LETTERS.test(visibleValue) && digits === PASS) { success(); return; }
         shake();
         if (digits.length < 8) { showMsg('Нужна полная дата — день, месяц и год ♡', 'error'); return; }
         fails++; showMsg(fails >= 3 ? 'Не та дата… Подсказка: это день, с которого я считаю своё счастье ♡' : 'Попробуй ещё раз, любимая ❤️', 'error'); return;
@@ -1147,15 +1381,26 @@
       else if (/подсказ|помоги|не знаю|забыл|пароль/i.test(text)) showMsg('Это день, когда всё началось. Просто цифры: день, месяц, год ♡', 'love');
       else { shake(); showMsg('Попробуй ещё раз, любимая ❤️', 'error'); }
     }
-    // Вход только по кнопке, не при вводе, вставке или клавише Enter в поле.
-    form.addEventListener('submit', e => e.preventDefault());
-    $('#loginButton').addEventListener('click', attempt);
+    // Явная обработка кнопки и Enter работает и в iframe, где отправка форм запрещена.
+    const loginButton = $('#loginButton');
+    loginButton.addEventListener('click', e => { e.preventDefault(); attempt(); });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+        e.preventDefault(); if (!e.repeat) attempt();
+      }
+    });
+    form.addEventListener('submit', e => { e.preventDefault(); attempt(); });
     const isUnlocked = () => { try { return CONFIG.rememberUnlock && localStorage.getItem(CONFIG.storageKey) === 'yes'; } catch (_) { return false; } };
     async function success() {
       busy = true; try { if (CONFIG.rememberUnlock) localStorage.setItem(CONFIG.storageKey, 'yes'); } catch (_) {}
-      hideMsg(); gate.classList.add('leaving');
-      await runHeartIntro({ speed: 1.45, text: 'добро пожаловать ♡' });
-      gate.classList.remove('visible', 'leaving'); showMain(); busy = false;
+      input.blur(); hideMsg(); gate.classList.add('leaving');
+      try {
+        await runHeartIntro({ speed: 1.45, text: 'добро пожаловать ♡' });
+      } catch (_) {
+        intro.classList.add('hide'); caption.classList.remove('show');
+      } finally {
+        gate.classList.remove('visible', 'leaving'); showMain(); busy = false;
+      }
     }
 
     /* ================= Таймер ================= */
@@ -1174,7 +1419,7 @@
       const now = Date.now();
       for (const c of cityClocks) {
         const d = new Date(now + c.offset * 3600000);
-        const h = d.getUTCHours(), m = d.getUTCMinutes(), sec = d.getUTCSeconds();
+        const h = d.getUTCHours(), m = d.getUTCMinutes(), sec = d.getUTCSeconds() + (reduceMotion ? 0 : d.getUTCMilliseconds() / 1000);
         c.hour.setAttribute('transform', `rotate(${(h%12)*30+m/2+sec/120} 50 50)`);
         c.minute.setAttribute('transform', `rotate(${m*6+sec/10} 50 50)`);
         c.second.setAttribute('transform', `rotate(${sec*6} 50 50)`);
@@ -1182,8 +1427,23 @@
         if(c.digital.textContent !== val) { c.digital.textContent = val; c.digital.dateTime = val; }
       }
     }
-    function paintTimer(override) {
+    // Положение стрелок вычисляется из реального времени на каждом кадре.
+    let clockRAF = 0;
+    function animateCityClocks() {
+      clockRAF = 0;
+      if (document.hidden || reduceMotion) return;
       paintCityClocks();
+      clockRAF = requestAnimationFrame(animateCityClocks);
+    }
+    function syncCityClocks() {
+      if (clockRAF) cancelAnimationFrame(clockRAF);
+      clockRAF = 0;
+      if (document.hidden) return;
+      paintCityClocks();
+      if (!reduceMotion) clockRAF = requestAnimationFrame(animateCityClocks);
+    }
+    function paintTimer(override) {
+      if (reduceMotion) paintCityClocks();
       const t = snap(), w = n => plural(n, ['день','дня','дней']);
       if (t.neg) {
         $('#timerLabel').textContent = 'до нашего дня'; $('#tDays').textContent = t.days; $('#tDaysWord').textContent = w(t.days);
@@ -1196,13 +1456,14 @@
     }
     function startTimer() {
       if (timerStarted) return; timerStarted = true;
+      syncCityClocks();
       const target = snap().days;
       if (target > 0 && !snap().neg && !reduceMotion) {
         const t0 = performance.now(), dur = 1700;
         (function step(now) { const p = clamp((now - t0) / dur, 0, 1); paintTimer(Math.round(target * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); else paintTimer(); })(t0);
       } else paintTimer();
       setInterval(() => { if (!document.hidden) paintTimer(); }, 1000);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) paintTimer(); });
+      document.addEventListener('visibilitychange', () => { syncCityClocks(); if (!document.hidden) paintTimer(); });
     }
     function showMain() { $('#greet').textContent = greeting(); main.classList.add('visible'); $('#seasonBar').classList.add('show'); scrollTo(0, 0); startTimer(); }
 
@@ -1347,26 +1608,73 @@
       letter: o => openModal($('#letterModal'), o),
       poem: o => openModal($('#poemModal'), o),
       angry: o => { phraseSheet('Если ты злишься', 'Злись, если нужно. Я рядом и никуда не уйду.', ANGRY, 'Скажи мне что-нибудь ✺'); openModal($('#sheetModal'), o); },
-      /* «Треки для тебя»: сначала песни с пояснениями (TRACKS), ниже — все остальные (SONGS). Сверху строка поиска.
-         Нажатие на любую песню открывает её на YouTube. */
+      /* «Треки для тебя»: поиск, сердечки и избранное (сначала добавленные последними).
+         Кнопка «слушать» по-прежнему открывает исходную ссылку или поиск на YouTube. */
       tracks: o => {
         const b = $('#sheetBody'); b.innerHTML = '';
         b.appendChild(el('h2', '', 'Треки для тебя')); b.appendChild(el('p', 'lead', 'Песни, которые я включаю, когда думаю о тебе. И вот почему.'));
         const inp = el('input', 'song-search'); inp.type = 'search'; inp.placeholder = 'Найти песню или исполнителя…'; inp.setAttribute('aria-label', 'Поиск песни'); inp.autocomplete = 'off'; b.appendChild(inp);
+        const filters = el('div', 'track-filters');
+        filters.setAttribute('role','group'); filters.setAttribute('aria-label','Показать треки');
+        const allBtn = el('button', 'track-filter', 'Все треки');
+        const favBtn = el('button', 'track-filter', '♡ Избранное');
+        allBtn.type = favBtn.type = 'button'; filters.append(allBtn, favBtn); b.appendChild(filters);
+        let favoritesOnly = false;
         const g = el('div', 'tracks'), items = [];
         TRACKS.concat(SONGS.map(([t, a, w]) => ({ t, a, w }))).forEach((t, i) => {
           const c = el('div', 'track rv'); c.style.setProperty('--d', Math.min(i * .05, .4) + 's'); c.appendChild(el('div', 'n', pad(i + 1)));
-          const r = el('div'); r.appendChild(el('div', 't', t.t)); r.appendChild(el('div', 'a', t.a)); r.appendChild(el('p', 'w', t.w));
+          const r = el('div'), head = el('div','track-head');
+          const fav = el('button','track-favorite'); fav.type = 'button';
+          head.append(el('div', 't', t.t), fav);
+          r.append(head, el('div', 'a', t.a), el('p', 'w', t.w));
           { const a = el('a', '', 'слушать ↗'); a.href = t.url || ytLink(t.t, t.a); a.target = '_blank'; a.rel = 'noopener noreferrer'; r.appendChild(a); }
-          c.appendChild(r); c.dataset.q = (t.t + ' ' + t.a).toLowerCase(); g.appendChild(c); items.push(c);
+          c.appendChild(r);
+          const id = trackId(t), q = (t.t + ' ' + t.a).toLowerCase();
+          fav.addEventListener('click', () => {
+            if (trackFavorites.has(id)) trackFavorites.delete(id); else trackFavorites.add(id);
+            try { localStorage.setItem(TRACK_FAV_KEY, JSON.stringify([...trackFavorites])); } catch (_) {}
+            refreshTracks(true);
+            if (c.hidden) favBtn.focus({preventScroll:true});
+            else {
+              fav.focus({preventScroll:true});
+              if (trackFavorites.has(id)) fav.scrollIntoView({block:'nearest', behavior:reduceMotion?'auto':'smooth'});
+            }
+          });
+          g.appendChild(c); items.push({c, fav, id, q, i, title:t.t + ' — ' + t.a});
         });
         b.appendChild(g);
-        const none = el('div', 'songs-none', 'Такой песни пока нет в списке'); none.hidden = true; b.appendChild(none);
-        inp.addEventListener('input', () => {
-          const q = inp.value.trim().toLowerCase(); let n = 0;
-          items.forEach(r => { const ok = !q || r.dataset.q.includes(q); r.hidden = !ok; if (ok) n++; });
-          none.hidden = n > 0;
-        });
+        const none = el('div', 'songs-none'); none.hidden = true; none.setAttribute('role','status'); b.appendChild(none);
+        function refreshTracks(reorder = false) {
+          const q = inp.value.trim().toLowerCase();
+          const ranking = new Map([...trackFavorites].map((id,i)=>[id,i+1]));
+          allBtn.setAttribute('aria-pressed',String(!favoritesOnly));
+          favBtn.setAttribute('aria-pressed',String(favoritesOnly));
+          const nFav = items.filter(item => trackFavorites.has(item.id)).length;
+          favBtn.textContent = '♥ Избранное' + (nFav ? ' · ' + nFav : '');
+          if (reorder) {
+            const ordered = [...items].sort((a,b)=>(ranking.get(b.id)||0)-(ranking.get(a.id)||0)||a.i-b.i);
+            ordered.forEach(item => g.appendChild(item.c));
+          }
+          let visible = 0;
+          for (const {c,fav,id,q:terms,title} of items) {
+            const selected = trackFavorites.has(id);
+            fav.textContent = selected ? '♥' : '♡';
+            fav.setAttribute('aria-pressed', String(selected));
+            fav.setAttribute('aria-label', (selected ? 'Убрать из избранного: ' : 'В избранное: ') + title);
+            fav.title = selected ? 'Убрать из избранного' : 'В избранное';
+            const ok = (!q || terms.includes(q)) && (!favoritesOnly || selected);
+            c.hidden = !ok;
+            if (ok) visible++;
+          }
+          none.hidden = visible > 0;
+          none.textContent = favoritesOnly
+            ? (q ? 'В избранном нет подходящих песен.' : 'Пока нет избранных песен. Добавляй их сердечком ♡')
+            : 'Такой песни пока нет в списке';
+        }
+        inp.addEventListener('input', () => refreshTracks());
+        allBtn.addEventListener('click', () => { favoritesOnly = false; refreshTracks(); });
+        favBtn.addEventListener('click', () => { favoritesOnly = true; refreshTracks(); });
+        refreshTracks(true);
         openModal($('#sheetModal'), o);
       },
       /* «Слова, которые я хочу тебе сказать»: карточки с цитатами открываются в окне, как и остальные разделы */
@@ -1728,18 +2036,165 @@
       $('#silence').setAttribute('aria-hidden', String(!on));
     }
     $('#silence').addEventListener('click', () => setSilence(false));
-    const candle = $('#candle');
+    const candle = $('#candle'), candleFlame = $('#candleFlameMotion'), candleGlow = $('.candle-glow', candle);
+    const candleBodyPhoto=$('#candleBodyPhoto'), candleWetWax=$('#candleWetWax'), candleAirGlow=$('#candleAirGlow');
+    const candleFlameLayers=['#candleFlameBlur','#candleFlameEdge','#candleFlameShape'].map(id=>$(id)), candleFlameCore=$('#candleFlameCore');
+    const candlePermission = $('#candleMotionPermission'), candleHint = $('#candleHint');
+    const candleTrails = [1,2,3].map((n,i) => ({ path:$('#candleDrip'+n), shadow:$('#candleDripShadow'+n), shine:$('#candleDripShine'+n), bead:$('#candleWaxBead'+n),
+      x:[43.05,57.5,78.2][i], y:[115,116.1,114.9][i], w:[5.6,4.6,6.1][i], start:[12,20,11][i], max:[79,103,109][i], rate:[3.8,2.5,3.5][i], phase:[0,1.6,3.1][i] }));
+    let candleRaf=0, candleStart=0, candleLast=0, candleDripTime=-1;
+    let candleLean=0, candleVelocity=0, candleImpulse=0, candleTilt=0, candlePointer=0, candleGravity=null;
+    let candleOpener=null, candleSensorGranted=false, candleSensorSeen=false, candleSensorListening=false, candleSession=0;
+    const candleSensors = () => [window.DeviceMotionEvent, window.DeviceOrientationEvent].filter(Boolean);
+    const needsCandlePermission = () => candleSensors().some(api => typeof api.requestPermission === 'function');
+    function candleScreenVector(x,y) {
+      const angle = ((window.screen.orientation && window.screen.orientation.angle) ?? (Number(window.orientation)||0)) * Math.PI/180;
+      return x*Math.cos(angle) + y*Math.sin(angle);
+    }
+    function candleOrientation(e) {
+      if (!candleOn || typeof e.gamma !== 'number' || typeof e.beta !== 'number') return;
+      candleTilt = clamp(candleScreenVector(e.gamma, e.beta)*.35, -22,22);
+      if (!candleSensorSeen) { candleSensorSeen = true; candleHint.textContent = 'наклони или встряхни телефон · коснись, чтобы задуть'; }
+    }
+    function candleMotion(e) {
+      if (!candleOn) return;
+      const raw=e.acceleration, withG=e.accelerationIncludingGravity;
+      let ax,ay,az;
+      if (raw && [raw.x,raw.y,raw.z].every(Number.isFinite)) { ax=raw.x; ay=raw.y; az=raw.z; }
+      else if (withG && [withG.x,withG.y,withG.z].every(Number.isFinite)) {
+        const cur=[withG.x,withG.y,withG.z];
+        if (!candleGravity) { candleGravity=cur; return; }
+        candleGravity=candleGravity.map((g,i)=>g*.89+cur[i]*.11);
+        [ax,ay,az]=cur.map((v,i)=>v-candleGravity[i]);
+      } else return;
+      const sideways=candleScreenVector(ax,ay);
+      const power=Math.hypot(ax,ay,az);
+      // The gust is damped by a spring, so shaking disturbs rather than extinguishes the flame.
+      if (power > .4) candleImpulse=clamp(sideways*3.1 + (Math.abs(sideways)<.75 && power>2 ? Math.sin(performance.now()*.037)*power*2.7 : 0), -42,42);
+      if (!candleSensorSeen) { candleSensorSeen=true; candleHint.textContent='наклони или встряхни телефон · коснись, чтобы задуть'; }
+    }
+    function listenCandleSensors() {
+      if (candleSensorListening) return;
+      candleSensorListening=true;
+      window.addEventListener('deviceorientation',candleOrientation,{passive:true});
+      window.addEventListener('devicemotion',candleMotion,{passive:true});
+    }
+    function stopCandleSensors() {
+      if (!candleSensorListening) return;
+      window.removeEventListener('deviceorientation',candleOrientation); window.removeEventListener('devicemotion',candleMotion);
+      candleSensorListening=false;
+    }
+    candlePermission.addEventListener('click', async e => {
+      e.stopPropagation();
+      if (!candleOn || candlePermission.disabled) return;
+      const session=candleSession;
+      candlePermission.disabled=true;
+      try {
+        // iOS requires the request to run in the actual user gesture (not on load).
+        const promises=candleSensors().filter(api=>typeof api.requestPermission==='function').map(api=>{
+          try { return Promise.resolve(api.requestPermission()).catch(()=> 'denied'); } catch (_) { return Promise.resolve('denied'); }
+        });
+        const results=await Promise.all(promises);
+        candleSensorGranted=results.includes('granted');
+        if (!candleOn || session!==candleSession) return;
+        if (candleSensorGranted) {
+          candlePermission.hidden=true; listenCandleSensors();
+          candleHint.textContent='наклони или встряхни телефон · коснись, чтобы задуть';
+        } else candleHint.textContent='доступ к движению не предоставлен · пламя продолжает гореть';
+      } catch (_) {
+        if (candleOn && session===candleSession) candleHint.textContent='движение недоступно · пламя продолжает гореть';
+      } finally { if (session===candleSession) candlePermission.disabled=false; }
+    });
+    function updateCandleWax(t) {
+      // Liquid wax clings to the surface. Its contracting neck and rounded heavy tip move down together.
+      candleTrails.forEach(({path,shadow,shine,bead,x,y,w,start,max,rate,phase})=>{
+        const progress=1-Math.exp(-t/rate/13), length=start+(max-start)*progress;
+        const tip=y+length, wobble=Math.sin(t*.12+phase)*.72, mid=x+wobble;
+        const left=x-w/2, right=x+w/2, shoulder=w*.34;
+        const d=`M${left} ${y} Q${x} ${y+2.6} ${right} ${y-.7} C${right-.35} ${y+length*.18} ${mid+shoulder*.56} ${tip-w*.83} ${mid+shoulder} ${tip-w*.46} Q${mid+w*.43} ${tip+2.6} ${mid} ${tip+2.2} Q${mid-w*.43} ${tip+1.9} ${mid-shoulder} ${tip-w*.48} C${mid-w*.18} ${tip-length*.25} ${left+1.1} ${y+length*.23} ${left} ${y}Z`;
+        path.setAttribute('d',d); shadow.setAttribute('d',d);
+        shine.setAttribute('d',`M${x-w*.25} ${y+3} Q${x-w*.10} ${y+length*.45} ${mid-w*.10} ${Math.max(y+4,tip-3)}`);
+        const travel=(((t+phase*6)%19)/19);
+        const beadY=y+length*(.12+.78*travel*travel);
+        bead.setAttribute('cx',String(mid-.35)); bead.setAttribute('cy',String(beadY));
+        bead.setAttribute('opacity',String(Math.max(0,Math.sin(travel*Math.PI)*.52)));
+      });
+      const poolScale=1+.38*(1-Math.exp(-t/65));
+      $('#candleWaxPool').setAttribute('transform',`translate(71 231) scale(${poolScale} 1) translate(-71 -231)`);
+    }
+    function shapeCandleFlame(t,agitation) {
+      // A real flame changes its contour, not just its rotation: tip, waist and bright core move independently.
+      const bend=reduceMotion?0:Math.sin(t*5.7+.3)*1.25+Math.sin(t*11.8+.7)*.75;
+      const tip=reduceMotion?50:50+Math.sin(t*4.4)*1.9+Math.sin(t*9.1+.8)*1.3+agitation*7;
+      const width=reduceMotion?0:Math.sin(t*6.8+.8)*.72+agitation*1.6;
+      const bx=58.3, top=bx+bend;
+      const d=`M${top.toFixed(2)} ${tip.toFixed(2)} C${(top+2.2).toFixed(2)} ${(tip+15).toFixed(2)} ${(71.8+width+bend*.6).toFixed(2)} 75 ${(71+width).toFixed(2)} 88 C${(70.6+width*.6).toFixed(2)} 99 64 108.4 ${bx} 109 C50.6 109.2 ${(46.5-width*.6).toFixed(2)} 102 ${(46.5-width).toFixed(2)} 93 C${(45.5-width*.6).toFixed(2)} 79 ${(top-1.5).toFixed(2)} ${(tip+14).toFixed(2)} ${top.toFixed(2)} ${tip.toFixed(2)}Z`;
+      candleFlameLayers.forEach(p=>p.setAttribute('d',d));
+      candleFlameCore.setAttribute('d',`M${(bx+bend*.65).toFixed(2)} ${(tip+17).toFixed(2)} C60 75 ${(65+width*.25).toFixed(2)} 85 64.7 93 C64.5 99 62.7 103 ${bx} 103.5 C54 102.8 51.8 99 52 93 C52 85 57 75 ${(bx+bend*.65).toFixed(2)} ${(tip+17).toFixed(2)}Z`);
+    }
+    function animateCandle(now) {
+      if (!candleOn) return;
+      const dt=clamp((now-candleLast)/1000,0,.045); candleLast=now;
+      const t=(now-candleStart)/1000;
+      const gust=candleImpulse, target=clamp(candleTilt+candlePointer+gust,-42,42);
+      candleImpulse*=Math.exp(-dt*5.7);
+      candleVelocity+=(target-candleLean)*dt*72; candleVelocity*=Math.exp(-dt*10);
+      candleLean=clamp(candleLean+candleVelocity*dt,-43,43);
+      const flick=reduceMotion?0:Math.sin(t*7.7)*1.35+Math.sin(t*13.9+.3)*.65+Math.sin(t*2.4)*1.2;
+      const agitation=Math.min(1,Math.abs(gust)/25);
+      const sx=1+(reduceMotion?0:Math.sin(t*6.2)*.025)+agitation*.06;
+      const sy=1+(reduceMotion?0:Math.sin(t*8.6+.7)*.026)-agitation*.10;
+      // Lean around the projected tip of the actual rendered wick. Light flickers in step with the flame.
+      candleFlame.setAttribute('transform',`translate(58.3 108.8) skewX(${(candleLean+flick).toFixed(3)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(-58.3 -108.8)`);
+      shapeCandleFlame(t,agitation);
+      const pulse=reduceMotion?0:Math.sin(t*4.1)*.027+Math.sin(t*8.8)*.019;
+      candleGlow.style.opacity=String(.85+pulse-agitation*.12);
+      candleAirGlow.setAttribute('opacity',String(.88+pulse-agitation*.18));
+      const brightness=1.13+pulse-agitation*.09;
+      candleBodyPhoto.style.filter=`brightness(${brightness.toFixed(3)})`;
+      candleWetWax.style.filter=`brightness(${brightness.toFixed(3)})`;
+      if (!reduceMotion && t-candleDripTime>.07) { updateCandleWax(t); candleDripTime=t; }
+      candleRaf=requestAnimationFrame(animateCandle);
+    }
+    candle.addEventListener('pointermove', e => {
+      if (!candleOn || e.pointerType!=='mouse') return;
+      const w=candle.getBoundingClientRect();
+      candlePointer=clamp((e.clientX-w.left-w.width/2)/Math.max(1,w.width)*34,-18,18);
+    }, {passive:true});
+    candle.addEventListener('pointerleave',()=> { candlePointer=0; });
     function lightCandle() {
-      if (candleOn || activeModal) return; candleOn = true; candleTimers.forEach(clearTimeout); candleTimers = [];
-      candle.hidden = false; candle.classList.remove('out'); document.body.classList.add('lock');
-      requestAnimationFrame(() => requestAnimationFrame(() => candle.classList.add('show')));
+      if (candleOn || activeModal) return; candleOn=true; candleSession++; candleTimers.forEach(clearTimeout); candleTimers=[];
+      candleOpener=document.activeElement; candle.hidden=false; candle.classList.remove('out');
+      document.body.classList.add('lock');
+      candleLean=candleVelocity=candleImpulse=candleTilt=candlePointer=0; candleGravity=null; candleSensorSeen=false;
+      candleStart=candleLast=performance.now(); candleDripTime=-1;
+      candlePermission.disabled=false;
+      candlePermission.hidden=!needsCandlePermission() || candleSensorGranted;
+      candleHint.textContent='коснись, чтобы задуть';
+      if (candleSensorGranted || !needsCandlePermission()) listenCandleSensors();
+      candleFlame.removeAttribute('transform'); shapeCandleFlame(0,0); updateCandleWax(0); candleGlow.style.opacity='.85'; candleBodyPhoto.style.filter='brightness(1.13)'; candleWetWax.style.filter='brightness(1.13)';
+      cancelAnimationFrame(candleRaf); candleRaf=requestAnimationFrame(animateCandle);
+      requestAnimationFrame(() => { if(candleOn) candle.classList.add('show'); candle.focus({preventScroll:true}); });
     }
     function blowCandle() {
-      if (!candleOn) return; candleOn = false; candle.classList.add('out');
-      candleTimers.push(setTimeout(() => candle.classList.remove('show'), 700));
-      candleTimers.push(setTimeout(() => { candle.hidden = true; candle.classList.remove('out'); if (!silent) document.body.classList.remove('lock'); }, 1550));
+      if (!candleOn) return; candleOn=false; candleSession++; candle.classList.add('out');
+      stopCandleSensors(); cancelAnimationFrame(candleRaf);
+      candleTimers.push(setTimeout(() => candle.classList.remove('show'),700));
+      candleTimers.push(setTimeout(() => { candle.hidden=true; candle.classList.remove('out'); if (!silent) document.body.classList.remove('lock');
+        if (candleOpener && candleOpener.isConnected) candleOpener.focus({preventScroll:true});
+      },1550));
     }
-    candle.addEventListener('click', blowCandle);
+    $('#candleBlow').addEventListener('click',e=>{ e.stopPropagation(); blowCandle(); });
+    candle.addEventListener('click',e=>{ if (!e.target.closest('button')) blowCandle(); });
+    candle.addEventListener('keydown',e=>{
+      if(e.key==='Tab') {
+        const controls=[...candle.querySelectorAll('button:not([hidden]):not(:disabled)')];
+        const i=controls.indexOf(document.activeElement);
+        if(controls.length && (i<0 || (e.shiftKey&&i===0) || (!e.shiftKey&&i===controls.length-1))) {
+          e.preventDefault(); controls[e.shiftKey?controls.length-1:0].focus();
+        }
+      }
+    });
 
     /* =========================================================================
        ИГРА «СОБЕРИ СЕРДЦЕ» — пазл с настоящими «паззловыми» зубчиками
@@ -1819,6 +2274,198 @@
       const go = el('button', 'btn btn-primary', 'Играть'); go.type = 'button'; go.addEventListener('click', puzzleView); c.appendChild(go); b.appendChild(c);
       const t = el('div','game-card'); t.append(el('div','gi','♥ 💋'),el('h3','','Крестики-нолики'),el('p','','Собери три сердечка в ряд и попробуй победить бота.'));
       const play=el('button','btn btn-primary','Играть'); play.type='button'; play.addEventListener('click',tttView); t.appendChild(play); b.appendChild(t);
+      const g=el('div','game-card');g.append(el('div','gi','2 + 2'),el('h3','','2048'),el('p','','Соединяй числа на поле 5×5. Твой прогресс сохраняется.'));
+      const play2048=el('button','btn btn-primary','Играть');play2048.type='button';play2048.addEventListener('click',game2048View);g.append(play2048);b.append(g);
+    }
+    /* 2048: независимое локальное сохранение партии, счёта и последнего хода. */
+    const G2048_N=5, G2048_KEY='our_little_story_2048_v1';
+    let g2048Memory=null;
+    function g2048Snapshot(state) { return { board:state.board.slice(), score:state.score }; }
+    function g2048Spawn(board, random=Math.random) {
+      const empty=board.map((n,i)=>n===0?i:-1).filter(i=>i>=0);
+      if(!empty.length) return -1;
+      const i=empty[Math.floor(random()*empty.length)];
+      board[i]=random()<.9?2:4; return i;
+    }
+    function g2048New(best=0, random=Math.random) {
+      const board=Array(G2048_N*G2048_N).fill(0);
+      g2048Spawn(board,random);g2048Spawn(board,random);
+      return {board,score:0,best,undo:null};
+    }
+    function g2048Line(board,direction,line) {
+      return Array.from({length:G2048_N},(_,i) => direction==='left'?line*G2048_N+i:
+        direction==='right'?line*G2048_N+(G2048_N-1-i):
+        direction==='up'?i*G2048_N+line:(G2048_N-1-i)*G2048_N+line);
+    }
+    function g2048Slide(board,direction) {
+      if(!['left','right','up','down'].includes(direction)) return {board:board.slice(),points:0,changed:false,moves:[],merges:[]};
+      const next=board.slice(),moves=[],merges=[]; let points=0;
+      for(let line=0;line<G2048_N;line++) {
+        const ids=g2048Line(board,direction,line), packed=ids.filter(i=>board[i]!==0), merged=[];
+        for(let i=0;i<packed.length;i++) {
+          const from=packed[i],value=board[from],to=ids[merged.length];
+          moves.push({from,to,value});
+          if(i+1<packed.length&&value===board[packed[i+1]]) {
+            moves.push({from:packed[i+1],to,value});
+            const n=value*2;merged.push(n);points+=n;merges.push(to);i++;
+          } else merged.push(value);
+        }
+        ids.forEach((id,i)=>next[id]=merged[i]||0);
+      }
+      return {board:next,points,changed:next.some((n,i)=>n!==board[i]),moves,merges};
+    }
+    function g2048CanMove(board) {
+      if(board.includes(0)) return true;
+      for(let i=0;i<board.length;i++){
+        if(i%G2048_N<G2048_N-1 && board[i]===board[i+1]) return true;
+        if(i+G2048_N<board.length && board[i]===board[i+G2048_N]) return true;
+      }
+      return false;
+    }
+    function g2048ValidSnapshot(s) {
+      return !!s && Array.isArray(s.board) && s.board.length===G2048_N*G2048_N &&
+        s.board.every(n=>Number.isSafeInteger(n)&&n>=0&&(n===0||(n>=2&&Number.isInteger(Math.log2(n))))) &&
+        s.board.some(Boolean)&&Number.isSafeInteger(s.score)&&s.score>=0;
+    }
+    function g2048Load(){
+      if(g2048Memory) return g2048Memory;
+      try {
+        const saved=JSON.parse(localStorage.getItem(G2048_KEY)||'null');
+        if(g2048ValidSnapshot(saved)){
+          const best=Number.isSafeInteger(saved.best)&&saved.best>=0?saved.best:0;
+          return g2048Memory={...g2048Snapshot(saved),best:Math.max(best,saved.score),undo:g2048ValidSnapshot(saved.undo)?g2048Snapshot(saved.undo):null};
+        }
+      } catch(_) {}
+      return g2048Memory=g2048New();
+    }
+    function g2048Save(state){
+      g2048Memory=state;
+      try{localStorage.setItem(G2048_KEY,JSON.stringify(state));return true;}catch(_){return false;}
+    }
+    function g2048Move(state,direction,random=Math.random){
+      const slid=g2048Slide(state.board,direction);
+      if(!slid.changed) return {state,spawn:-1,changed:false,moves:[],merges:[]};
+      const score=state.score+slid.points,spawn=g2048Spawn(slid.board,random);
+      return {state:{board:slid.board,score,best:Math.max(state.best,score),undo:g2048Snapshot(state)},spawn,changed:true,moves:slid.moves,merges:slid.merges};
+    }
+    function g2048Undo(state){
+      return state.undo?{...g2048Snapshot(state.undo),best:state.best,undo:null}:state;
+    }
+    function game2048View(){
+      const b=$('#sheetBody');b.innerHTML='';b.scrollTop=0;
+      const back=el('button','back-link','← к играм');back.type='button';
+      back.addEventListener('click',()=>{cancelTileAnimation();gamesList();});
+      b.append(back,el('h2','','2048'));
+      const wrap=el('div','g2048');
+      wrap.append(el('p','lead','Соединяй одинаковые числа, пока не соберёшь 2048 ♡'));
+      const scores=el('div','g2048-scores');
+      function counter(label){const box=el('div','g2048-counter',label),n=el('strong','','0');box.append(n);scores.append(box);return n;}
+      const score=counter('СЧЁТ'),best=counter('РЕКОРД');
+      const board=el('div','g2048-board');board.tabIndex=0;
+      board.setAttribute('role','group');board.setAttribute('aria-label','Поле 2048, 5 на 5. Используй стрелки клавиатуры или свайпы.');
+      const cells=Array.from({length:G2048_N*G2048_N},()=>{const c=el('div','g2048-cell');board.append(c);return c;});
+      const status=el('p','g2048-status');status.setAttribute('role','status');
+      const dirs=el('div','g2048-directions');
+      const actions=el('div','g2048-actions');
+      const undo=el('button','btn btn-ghost','↶ Шаг назад'),restart=el('button','btn btn-primary','Начать заново');
+      undo.type=restart.type='button';actions.append(undo,restart);
+      const confirmation=el('div','g2048-confirm');confirmation.hidden=true;
+      confirmation.setAttribute('role','group');confirmation.setAttribute('aria-label','Подтверждение новой игры');
+      const confirmActions=el('div','g2048-actions'),cancel=el('button','btn btn-ghost','Отмена'),confirm=el('button','btn btn-primary','Подтвердить');
+      cancel.type=confirm.type='button';confirmActions.append(cancel,confirm);
+      confirmation.append(el('p','','Начать новую партию? Текущий прогресс будет сброшен, рекорд останется.'),confirmActions);
+      const note=el('p','g2048-note');
+      wrap.append(scores,board,status,dirs,actions,confirmation,note);b.append(wrap);
+      let state=g2048Load(),saved=g2048Save(state),pointer=null;
+      let moving=false,moveLayer=null,moveTimer=0,moveToken=0,pendingDirection=null;
+      function persist(){saved=g2048Save(state);}
+      function render(spawn=-1,message='',merges=[]){
+        cells.forEach((cell,i)=>{
+          const n=state.board[i];cell.textContent=n||'';cell.dataset.n=n;
+          cell.classList.toggle('long',n>=1000);cell.classList.toggle('high',n>2048);cell.classList.remove('spawn','merge');
+          cell.setAttribute('aria-label','Строка '+(Math.floor(i/G2048_N)+1)+', столбец '+(i%G2048_N+1)+': '+(n||'пусто'));
+        });
+        if(!reduceMotion){
+          if(spawn>=0)cells[spawn].classList.add('spawn');
+          for(const i of merges)cells[i].classList.add('merge');
+        }
+        score.textContent=state.score;best.textContent=state.best;
+        undo.disabled=!state.undo||!confirmation.hidden;
+        const stuck=!g2048CanMove(state.board),won=state.board.some(n=>n>=2048);
+        status.textContent=stuck?'Ходов больше нет. Можно отменить ход или начать заново.':message|| (won?'2048 собрана! Играй дальше и бей рекорд ♡':'Свайпни по полю или нажми стрелку');
+        note.textContent=saved?'Прогресс, рекорд и последний ход сохраняются на этом устройстве.':'В браузере недоступно сохранение: прогресс останется только до закрытия страницы.';
+      }
+      function cancelTileAnimation(){
+        moveToken++;if(moveTimer)clearTimeout(moveTimer);moveTimer=0;moving=false;pendingDirection=null;
+        if(moveLayer){moveLayer.remove();moveLayer=null;}
+        board.classList.remove('moving');
+        cells.forEach(cell=>cell.classList.remove('moving-source'));
+      }
+      function animateTiles(result,message){
+        if(reduceMotion||!cells[0].offsetWidth){render(result.spawn,message,result.merges);return;}
+        const token=++moveToken,layer=el('div','g2048-motion');layer.setAttribute('aria-hidden','true');
+        moveLayer=layer;moving=true;
+        // Не перерисовываем неподвижные плитки: они остаются видимыми на своих местах.
+        const ghosts=result.moves.filter(({from,to})=>from!==to).map(({from,to,value})=>{
+          const a=cells[from],z=cells[to],tile=el('div','g2048-cell g2048-ghost',String(value));
+          tile.dataset.n=value;tile.classList.toggle('long',value>=1000);tile.classList.toggle('high',value>2048);
+          tile.style.left=a.offsetLeft+'px';tile.style.top=a.offsetTop+'px';
+          tile.style.width=a.offsetWidth+'px';tile.style.height=a.offsetHeight+'px';
+          layer.append(tile);
+          a.classList.add('moving-source');
+          return {tile,dx:z.offsetLeft-a.offsetLeft,dy:z.offsetTop-a.offsetTop};
+        });
+        board.append(layer);board.classList.add('moving');
+        // One layout read commits the original tile positions, then transition to their destinations.
+        void layer.offsetWidth;
+        ghosts.forEach(({tile,dx,dy})=>tile.style.transform='translate3d('+dx+'px,'+dy+'px,0)');
+        moveTimer=setTimeout(()=>{
+          if(token!==moveToken)return;
+          const queued=pendingDirection;pendingDirection=null;
+          cancelTileAnimation();
+          if(!board.isConnected)return;
+          render(result.spawn,message,result.merges);
+          if(queued&&activeModal&&confirmation.hidden)play(queued);
+        },165);
+      }
+      function play(direction){
+        if(!confirmation.hidden||!activeModal||!board.isConnected||!activeModal.contains(board))return;
+        // A fast swipe or repeated key is kept as the next move, never applied over an unfinished animation.
+        if(moving){pendingDirection=direction;return;}
+        const result=g2048Move(state,direction); if(!result.changed){render(-1,'В эту сторону нет хода');return;}
+        const reached=state.board.every(n=>n<2048)&&result.state.board.some(n=>n>=2048);
+        state=result.state;persist();
+        // Persist before the visual transition, so navigation or closing the page cannot lose the move.
+        animateTiles(result,reached?'Ты собрал(а) 2048! Продолжай, если хочешь ♡':'');
+      }
+      for(const [direction,symbol,label] of [['left','←','Влево'],['up','↑','Вверх'],['down','↓','Вниз'],['right','→','Вправо']]){
+        const btn=el('button','btn btn-ghost',symbol);btn.type='button';btn.setAttribute('aria-label',label);
+        btn.addEventListener('click',()=>play(direction));dirs.append(btn);
+      }
+      wrap.addEventListener('keydown',e=>{
+        if(e.key==='Escape'&&!confirmation.hidden){e.preventDefault();e.stopPropagation();closeConfirm();return;}
+        const direction={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.key];
+        if(direction&&confirmation.hidden&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();play(direction);}
+      });
+      board.addEventListener('pointerdown',e=>{
+        if(!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0)||!confirmation.hidden)return;
+        pointer={id:e.pointerId,x:e.clientX,y:e.clientY};
+        try{board.setPointerCapture(e.pointerId);}catch(_){}
+      });
+      board.addEventListener('pointerup',e=>{
+        if(!pointer||e.pointerId!==pointer.id)return;
+        const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;pointer=null;
+        if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+        play(Math.abs(dx)>=Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+      });
+      function clearPointer(e){if(pointer&&pointer.id===e.pointerId)pointer=null;}
+      board.addEventListener('pointercancel',clearPointer);board.addEventListener('lostpointercapture',clearPointer);
+      undo.addEventListener('click',()=>{if(!confirmation.hidden||!state.undo)return;cancelTileAnimation();state=g2048Undo(state);persist();render(-1,'Последний ход отменён');board.focus({preventScroll:true});});
+      function closeConfirm(){confirmation.hidden=true;render();restart.focus({preventScroll:true});}
+      restart.addEventListener('click',()=>{cancelTileAnimation();render();confirmation.hidden=false;undo.disabled=true;cancel.focus({preventScroll:true});confirmation.scrollIntoView({block:'nearest'});});
+      cancel.addEventListener('click',closeConfirm);
+      confirm.addEventListener('click',()=>{cancelTileAnimation();state=g2048New(state.best);confirmation.hidden=true;persist();render(-1,'Новая партия ♡');board.focus({preventScroll:true});});
+      render();board.focus({preventScroll:true});
     }
     /* Крестики-нолики: один игрок против бота, всё работает локально. */
     function tttView() {
@@ -2033,7 +2680,7 @@
 
     document.addEventListener('pointerdown', e => {
       if (!main.classList.contains('visible') || activeModal) return;
-      if (e.target.closest('button, a, input, .moment, .timer-card, .modal')) return; burstHearts(e.clientX, e.clientY, 6);
+      if (e.target.closest('button, a, input, .moment, .timer-card, .modal, #candle')) return; burstHearts(e.clientX, e.clientY, 6);
     });
     const topButton = $('#topButton');
     addEventListener('scroll', () => topButton.classList.toggle('show', scrollY > 500), { passive: true });
@@ -2075,7 +2722,8 @@
     /* ================= Старт ================= */
     (async function boot() {
       renderMask();
-      await runHeartIntro({ speed: 1, text: 'для тебя ♡' });
+      try { await runHeartIntro({ speed: 1, text: 'для тебя ♡' }); }
+      catch (_) { intro.classList.add('hide'); caption.classList.remove('show'); }
       const remembered = isUnlocked(), holiday = holidayFor();
       if (remembered && !holiday) { showMain(); return; }
       gate.classList.add('visible');
