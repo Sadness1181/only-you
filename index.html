@@ -434,6 +434,12 @@
     #gate[data-holiday] .gate-card { border-color:rgba(233,174,189,.45); }
     #gate[data-holiday] .gate-heart { text-shadow:0 0 24px rgba(233,174,189,.55); }
     #gate[data-holiday] .gate-card h1 { line-height:1.06; }
+    /* Выбор символа в сетевой игре */
+    .online-symbols { max-width:350px; margin:4px auto 10px; text-align:center; }
+    .online-symbols p { color:var(--muted); font-size:13px; }
+    .online-symbols .ttt-mode { margin:8px 0; }
+    .online-symbols .btn[disabled] { opacity:.45; cursor:not-allowed; }
+    .online-symbols[hidden] { display:none !important; }
     /* Статус первого подключения к сетевой игре */
     .online-pairing { padding:14px; margin:12px auto; max-width:350px; border:1px solid rgba(233,174,189,.3); border-radius:14px; text-align:center; }
     .online-pairing p { color:var(--muted); font-size:12px; line-height:1.55; margin:8px 0; }
@@ -1884,7 +1890,7 @@
       duo.addEventListener('click',()=>setMode('duo'));solo.addEventListener('click',()=>setMode('solo'));reset.addEventListener('click',restart);
       setMode(initialMode);
     }
-    /* СЕТЕВАЯ ИГРА: Firebase. UID и роли X/O назначаются вручную в gameMembers.
+    /* СЕТЕВАЯ ИГРА: Firebase. Доступ проверяют правила Firebase; символы выбираются перед каждой партией.
        Пароли и ключи сервисных аккаунтов не размещать в HTML. */
     const onlineConfig = {
       apiKey: "AIzaSyB2DJx0F5bxyUg-dlNJkvujnJpHFJgF6ns",
@@ -1925,72 +1931,74 @@
       local.addEventListener('click',()=>tttView('duo'));solo.addEventListener('click',()=>tttView('solo'));modes.append(local,solo,online);b.append(modes);
       const status=el('div','ttt-status','Подключаемся…');status.setAttribute('role','status');
       const roleInfo=el('div','ttt-score',''); roleInfo.setAttribute('aria-live','polite');
+      const chooser=el('div','online-symbols');chooser.hidden=true;
+      const chooseTitle=el('p','','Выбери свой символ');
+      const choices=el('div','ttt-mode');
+      const heartBtn=el('button','btn btn-ghost','❤️ Сердечко'), kissBtn=el('button','btn btn-ghost','💋 Поцелуй'), release=el('button','btn btn-ghost','Освободить символ');
+      [heartBtn,kissBtn,release].forEach(x=>x.type='button');choices.append(heartBtn,kissBtn);chooser.append(chooseTitle,choices,release);
       const field=el('div','ttt-board');field.setAttribute('aria-label','Сетевое игровое поле');
       const reset=el('button','btn btn-primary','Новая игра'); reset.type='button'; reset.disabled=true;
       const pairing=el('div','online-pairing');pairing.hidden=true;
-      const uidLabel=el('p','','Код устройства для первого подключения:');
-      const uidText=el('code','online-uid','');
-      const copy=el('button','btn btn-ghost','Скопировать код');copy.type='button';
-      const hint=el('p','','Попроси владельца сайта разрешить этот код в Firebase. После этого игра откроется автоматически.');
+      const uidLabel=el('p','','Код устройства для первого подключения:'),uidText=el('code','online-uid',''),copy=el('button','btn btn-ghost','Скопировать код');copy.type='button';
+      const hint=el('p','','Попроси владельца сайта разрешить этот код в правилах Firebase. Затем повтори подключение.');
       pairing.append(uidLabel,uidText,copy,hint);
       const retry=el('button','btn btn-ghost','Повторить подключение');retry.type='button';retry.hidden=true;retry.addEventListener('click',tttOnlineView);
-      b.append(status,roleInfo,pairing,field,reset,retry);
-      const blank='.........', symbols={X:'❤️',O:'💋'}, words={X:'сердечко',O:'поцелуй'};
+      b.append(status,roleInfo,pairing,chooser,field,reset,retry);
+      const blank='.........', none='-', symbols={X:'❤️',O:'💋'}, words={X:'сердечко',O:'поцелуй'};
       const winningLines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-      let disposed=false, api=null, uid=null, role=null, state=null, connected=false, pending=false, initializing=false;
-      let subscriptions=[], stopState=null, room=null;
-      onlineSessionStop=()=>{disposed=true;subscriptions.forEach(f=>f());subscriptions=[];if(stopState)stopState();stopState=null;};
+      let disposed=false, api=null, uid=null, authorized=null, state=null, connected=false, pending=false, initializing=false;
+      let subscriptions=[], room=null;
+      onlineSessionStop=()=>{disposed=true;subscriptions.forEach(f=>f());subscriptions=[];};
       const cells=Array.from({length:9},(_,i)=>{const c=el('button','ttt-cell');c.type='button';c.disabled=true;c.addEventListener('click',()=>move(i));field.append(c);return c;});
-      const valid = value => typeof value==='string' && /^[.XO]{9}$/.test(value);
-      const lineFor = s => winningLines.find(l=>s[l[0]]!=='.'&&l.every(i=>s[i]===s[l[0]]));
-      function outcome(s){if(!valid(s))return null;const line=lineFor(s);return line?s[line[0]]:s.includes('.')?null:'D';}
-      function turn(s){return (s.match(/X/g)||[]).length===(s.match(/O/g)||[]).length?'X':'O';}
+      const initial=()=>({board:blank,heart:none,kiss:none});
+      const valid = s => s && typeof s==='object' && typeof s.board==='string' && /^[.XO]{9}$/.test(s.board) && typeof s.heart==='string' && typeof s.kiss==='string' && (s.heart===none||s.heart!==s.kiss);
+      const side=s=>!valid(s)||!uid?null:s.heart===uid?'X':s.kiss===uid?'O':null;
+      const both=s=>valid(s)&&s.heart!==none&&s.kiss!==none;
+      const lineFor = board => winningLines.find(l=>board[l[0]]!=='.'&&l.every(i=>board[i]===board[l[0]]));
+      function outcome(board){const line=lineFor(board);return line?board[line[0]]:board.includes('.')?null:'D';}
+      function turn(board){return (board.match(/X/g)||[]).length===(board.match(/O/g)||[]).length?'X':'O';}
       function render(){
         if(disposed)return;
-        const s=valid(state)?state:blank, win=outcome(s), line=lineFor(s), ready=!!role&&valid(state)&&connected&&!pending;
-        cells.forEach((c,i)=>{c.textContent=symbols[s[i]]||'';c.disabled=!ready||!!win||turn(s)!==role||s[i]!=='.';c.classList.toggle('win',!!line&&line.includes(i));c.setAttribute('aria-label','Клетка '+(i+1)+': '+(words[s[i]]||'пусто'));});
-        reset.disabled=!ready||!win; pairing.hidden=!uid||!!role;field.hidden=!role;reset.hidden=!role;
-        roleInfo.textContent=role?'Ты играешь за '+symbols[role]+' • '+(connected?'Сеть подключена':'Нет связи') : '';
-        if(!api)status.textContent='Подключаемся…';
-        else if(!role)status.textContent='Ожидаем разрешение устройства';
+        const s=valid(state)?state:initial(), board=s.board, role=side(s), win=outcome(board), line=lineFor(board);
+        const ready=authorized===true&&valid(state)&&connected&&!pending, selecting=ready&&board===blank;
+        pairing.hidden=!(uid&&authorized===false);field.hidden=authorized!==true;reset.hidden=authorized!==true;chooser.hidden=authorized!==true||!valid(state)||board!==blank;
+        heartBtn.textContent='❤️ Сердечко'+(s.heart===uid?' · твой выбор':s.heart!==none?' · занято':'');
+        kissBtn.textContent='💋 Поцелуй'+(s.kiss===uid?' · твой выбор':s.kiss!==none?' · занято':'');
+        heartBtn.disabled=!selecting||(s.heart!==none&&s.heart!==uid);kissBtn.disabled=!selecting||(s.kiss!==none&&s.kiss!==uid);
+        heartBtn.setAttribute('aria-pressed',String(role==='X'));kissBtn.setAttribute('aria-pressed',String(role==='O'));
+        release.hidden=!role;release.disabled=!selecting||!role;
+        cells.forEach((c,i)=>{c.textContent=symbols[board[i]]||'';c.disabled=!ready||!both(s)||!role||!!win||turn(board)!==role||board[i]!=='.';c.classList.toggle('win',!!line&&line.includes(i));c.setAttribute('aria-label','Клетка '+(i+1)+': '+(words[board[i]]||'пусто'));});
+        reset.disabled=!ready||!win;roleInfo.textContent=authorized===true?(role?'Ты играешь за '+symbols[role]+' • ':'')+(connected?'Сеть подключена':'Нет связи'):'';
+        if(!api||authorized===null)status.textContent='Подключаемся…';
+        else if(authorized===false)status.textContent='Ожидаем разрешение устройства';
         else if(!connected)status.textContent='Соединение потеряно. Восстанавливаем…';
         else if(!valid(state))status.textContent='Загружаем игру…';
+        else if(!role)status.textContent='Выбери сердечко или поцелуй';
+        else if(!both(s))status.textContent='Ждём выбор второго игрока…';
         else if(win==='D')status.textContent='Ничья! Победила любовь ♡';
         else if(win)status.textContent=win===role?'Ты победил(а)! '+symbols[win]:'Второй игрок победил! '+symbols[win];
-        else status.textContent=turn(s)===role?'Твой ход '+symbols[role]:'Ход второго игрока';
+        else status.textContent=turn(board)===role?'Твой ход '+symbols[role]:'Ход второго игрока';
       }
-      function fail(error){if(disposed)return;console.warn('Сетевая игра:',error?.code||'connection');status.textContent='Не удалось подключиться. Проверь интернет и правила Firebase.';retry.hidden=false;cells.forEach(c=>c.disabled=true);reset.disabled=true;}
+      function fail(error){if(disposed)return;console.warn('Сетевая игра:',error?.code||'connection');const denied=String(error?.code||error?.message||'').toLowerCase().includes('permission');if(denied&&uid){authorized=false;render();}else{status.textContent='Не удалось подключиться. Проверь интернет и правила Firebase.';cells.forEach(c=>c.disabled=true);reset.disabled=true;heartBtn.disabled=kissBtn.disabled=release.disabled=true;}retry.hidden=false;}
       async function ensureBoard(){
-        if(disposed||!role||!connected||state!==null||initializing)return;
-        initializing=true;
-        try{await api.runTransaction(room,s=>s===null?blank:undefined,{applyLocally:false});}
+        if(disposed||authorized!==true||!connected||state!==null||initializing)return;
+        initializing=true;try{await api.runTransaction(room,s=>s===null?initial():undefined,{applyLocally:false});}
         catch(e){fail(e);}finally{initializing=false;}
       }
-      async function move(i){
-        if(disposed||!connected||pending||!role||!valid(state)||outcome(state)||turn(state)!==role||state[i]!=='.')return;
-        const myRole=role;pending=true;render();
-        try{await api.runTransaction(room,s=>valid(s)&&!outcome(s)&&turn(s)===myRole&&s[i]==='.'?s.slice(0,i)+myRole+s.slice(i+1):undefined,{applyLocally:false});}
-        catch(e){pending=false;fail(e);return;}finally{pending=false;}
-        render();
-      }
-      reset.addEventListener('click',async()=>{
-        if(disposed||!connected||!role||pending||!outcome(state))return;
-        pending=true;render();try{await api.runTransaction(room,s=>valid(s)&&outcome(s)?blank:undefined,{applyLocally:false});}
-        catch(e){pending=false;fail(e);return;}finally{pending=false;}render();
-      });
+      async function transact(change){if(disposed||authorized!==true||!connected||pending||!valid(state))return;pending=true;render();try{await api.runTransaction(room,change,{applyLocally:false});}catch(e){pending=false;fail(e);return;}finally{pending=false;}render();}
+      function choose(symbol){return transact(s=>{if(!valid(s)||s.board!==blank)return;const target=symbol==='X'?'heart':'kiss',other=symbol==='X'?'kiss':'heart';if(s[target]!==none&&s[target]!==uid)return;return {...s,[target]:uid,[other]:s[other]===uid?none:s[other]};});}
+      heartBtn.addEventListener('click',()=>choose('X'));kissBtn.addEventListener('click',()=>choose('O'));
+      release.addEventListener('click',()=>transact(s=>valid(s)&&s.board===blank&&side(s)?{...s,heart:s.heart===uid?none:s.heart,kiss:s.kiss===uid?none:s.kiss}:undefined));
+      function move(i){return transact(s=>{if(!valid(s)||!both(s)||outcome(s.board)||turn(s.board)!==side(s)||s.board[i]!=='.')return;return {...s,board:s.board.slice(0,i)+side(s)+s.board.slice(i+1)};});}
+      reset.addEventListener('click',()=>transact(s=>valid(s)&&both(s)&&outcome(s.board)?initial():undefined));
       copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(uid);copy.textContent='Скопировано!';}catch{uidText.focus();const range=document.createRange();range.selectNodeContents(uidText);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);copy.textContent='Выделено — скопируй вручную';}});
       (async()=>{
         try{
           api=await onlineSdk();if(disposed)return;
           uid=api.auth.currentUser?.uid;if(!uid)throw new Error('auth/no-user');uidText.textContent=uid;uidText.tabIndex=0;
-          room=api.ref(api.db,'games/our-room');
+          room=api.ref(api.db,'games/our-room-v2');
           subscriptions.push(api.onValue(api.ref(api.db,'.info/connected'),snap=>{connected=!!snap.val();render();if(connected)ensureBoard();},fail));
-          subscriptions.push(api.onValue(api.ref(api.db,'gameMembers/'+uid),snap=>{
-            if(disposed)return;
-            const next=snap.val();role=next==='X'||next==='O'?next:null;state=null;initializing=false;
-            if(stopState)stopState();stopState=null;render();
-            if(role)stopState=api.onValue(room,s=>{if(disposed||!role)return;const value=s.val();state=valid(value)?value:null;render();if(value===null)ensureBoard();else if(!valid(value))fail(new Error('game/invalid-data'));},fail);
-          },fail));
+          subscriptions.push(api.onValue(room,s=>{if(disposed)return;authorized=true;retry.hidden=true;const value=s.val();state=valid(value)?value:null;render();if(value===null)ensureBoard();else if(!valid(value))fail(new Error('game/invalid-data'));},fail));
           render();
         }catch(e){fail(e);}
       })();
