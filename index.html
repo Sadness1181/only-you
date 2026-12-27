@@ -164,14 +164,23 @@
     .paper p { font:italic 500 clamp(21px,4.4vw,26px)/1.55 'Cormorant Garamond',Georgia,serif; margin:0 0 20px; }
     .paper .sign { text-align:right; margin-top:30px; font-size:clamp(24px,5vw,30px); color:#a8465f; }
 
-    .poem { width:min(100%,780px); height:100svh; overflow:auto; text-align:center; padding:clamp(86px,14vh,130px) 24px 140px; }
-    .poem .p-ornament { color:var(--gold); letter-spacing:.5em; font-size:14px; }
-    .poem h2 { font-size:clamp(46px,10vw,84px); line-height:1; margin:14px 0 12px; font-weight:500; background:linear-gradient(120deg,#f8cdd8,#ecd7ae); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .poem .p-sub { font:italic 500 clamp(18px,3.6vw,22px) 'Cormorant Garamond',Georgia,serif; color:var(--muted); margin-bottom:70px; }
-    .stanza { margin:0 0 clamp(46px,9vh,76px); }
-    .stanza span { display:block; font:italic 500 clamp(24px,5.2vw,38px)/1.5 'Cormorant Garamond',Georgia,serif; color:#fff1ee; text-shadow:0 0 30px rgba(233,174,189,.18); }
-    .stanza .mark { display:block; margin-bottom:14px; color:var(--rose); font-size:14px; letter-spacing:.3em; }
-    .poem .p-sign { font:italic 600 clamp(28px,6vw,40px) 'Cormorant Garamond',Georgia,serif; color:var(--rose); margin-top:10px; }
+    /* Стихотворение «Мое счастье это ты» */
+    .poem { width:min(100%,900px); height:100svh; overflow-y:auto; overflow-x:hidden; text-align:center; padding:clamp(72px,10vh,105px) clamp(16px,5vw,45px) 100px; scrollbar-width:thin; scrollbar-color:rgba(233,174,189,.35) transparent; }
+    .poem .p-ornament { display:flex; align-items:center; justify-content:center; gap:14px; color:var(--gold); font-size:17px; }
+    .poem .p-ornament::before,.poem .p-ornament::after { content:""; width:clamp(44px,12vw,110px); height:1px; background:linear-gradient(90deg,transparent,rgba(233,174,189,.7)); }
+    .poem .p-ornament::after { transform:rotate(180deg); }
+    .poem h2 { font-size:clamp(38px,8vw,68px); line-height:1.04; margin:19px 0 12px; font-weight:600; background:linear-gradient(120deg,#f8cdd8,#ecd7ae); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .poem .p-sub { font:italic 500 clamp(20px,4vw,27px) 'Cormorant Garamond',Georgia,serif; color:var(--muted); margin:0 0 34px; }
+    .poem-verses { position:relative; border:1px solid rgba(233,174,189,.18); border-radius:28px; padding:clamp(24px,5vw,46px) clamp(12px,4vw,34px); background:linear-gradient(160deg,rgba(53,34,54,.44),rgba(22,16,31,.6)); box-shadow:inset 0 1px rgba(255,255,255,.03),0 20px 70px rgba(0,0,0,.2); }
+    .poem .stanza { margin:0 0 clamp(25px,4vw,42px); }
+    .poem .stanza span { display:block; font:italic 500 clamp(20px,3.8vw,29px)/1.52 'Cormorant Garamond',Georgia,serif; color:#fff1ee; text-shadow:0 0 20px rgba(233,174,189,.10); overflow-wrap:break-word; }
+    .poem .stanza .mark { display:flex; justify-content:center; align-items:center; gap:12px; margin:0 0 16px; color:var(--rose); font-size:13px; line-height:1; }
+    .poem .stanza .mark::before,.poem .stanza .mark::after { content:""; width:28px; height:1px; background:rgba(233,174,189,.22); }
+    .poem .stanza:first-child .mark { display:none; }
+    .poem .stanza:last-child { margin-bottom:0; }
+    .poem .stanza .p-sign { font:italic 600 clamp(29px,6vw,43px)/1.2 'Cormorant Garamond',Georgia,serif; color:var(--rose); margin-top:23px; text-shadow:0 0 18px rgba(233,174,189,.32); }
+    .poem .p-final-heart { display:block; font-size:25px; color:var(--rose); margin-top:20px; text-shadow:0 0 18px rgba(233,174,189,.32); }
+    @media(max-width:480px) { .poem { padding-left:12px; padding-right:12px; } .poem-verses { padding-left:12px; padding-right:12px; border-radius:21px; } .poem .stanza span:not(.mark):not(.p-sign) { font-size:21px; line-height:1.48; } }
 
     /* общее тёмное окно */
     .sheet { width:min(calc(100% - 28px),700px); max-height:min(88svh,820px); overflow:auto; border-radius:26px; padding:clamp(34px,6vw,48px) clamp(22px,5vw,40px) 34px; text-align:center; border:1px solid rgba(233,174,189,.25); background:linear-gradient(145deg,rgba(52,36,56,.95),rgba(23,19,34,.97)); box-shadow:0 30px 100px rgba(0,0,0,.55), inset 0 1px rgba(255,255,255,.06); }
@@ -553,7 +562,7 @@
         <div class="menu-cap">Для тебя</div>
         <button class="btn btn-ghost" data-open="start" type="button"><span class="e">✦</span> С чего всё началось</button>
         <button class="btn btn-ghost" data-open="letter" type="button"><span class="e">✉</span> Письмо</button>
-        <button class="btn btn-ghost" data-open="poem" type="button"><span class="e">❦</span> Стихотворение</button>
+        <button class="btn btn-ghost" data-open="poem" type="button"><span class="e">❦</span> Мое счастье это ты</button>
         <button class="btn btn-ghost" data-open="words" type="button"><span class="e">✿</span> Если описать тебя словами</button>
         <button class="btn btn-ghost" data-open="remember" type="button"><span class="e">❀</span> Что я помню о тебе</button>
         <button class="btn btn-ghost" data-open="moments" type="button"><span class="e">❝</span> Слова, которые я хочу тебе сказать</button>
@@ -597,7 +606,7 @@
     <button class="modal-close" type="button" data-close aria-label="Закрыть">✕</button>
     <div class="modal-panel paper" tabindex="-1" id="letterBody"></div>
   </div>
-  <div class="modal" id="poemModal" hidden role="dialog" aria-modal="true" aria-label="Стихотворение">
+  <div class="modal" id="poemModal" hidden role="dialog" aria-modal="true" aria-label="Мое счастье это ты">
     <div class="modal-backdrop" data-close></div>
     <button class="modal-close" type="button" data-close aria-label="Закрыть">✕</button>
     <div class="modal-panel poem" tabindex="-1" id="poemBody"></div>
@@ -691,18 +700,32 @@
 
     /* Стихотворение: title — заголовок, дальше строфы. Правь текст как угодно. */
     const POEM = {
-      title: 'Просто о тебе', sub: 'слова, которые я не умею сказать вслух',
+      title: "Мое счастье это ты", sub: "Для моей Юли ♡",
       stanzas: [
-        ['Я не умею говорить красиво,', 'Слова выходят робко, невпопад.', 'Но с тобой так тихо и счастливо,', 'Что за меня сердца давно говорят.'],
-        ['Бывает, день встаёт серой стеной,', 'И всё не так, и некуда бежать.', 'Но ты приходишь — и опять весной', 'Пахнет вокруг, и хочется дышать.'],
-        ['Ты улыбнёшься — тают холода,', 'Уходят прочь привычные тревоги.', 'И мне не страшно двигаться туда,', 'Где ждут нас неизвестные дороги.'],
-        ['Всё в мире сказано давным-давно,', 'И песни спеты, и стихи написаны.', 'Но мне с тобой так просто и тепло,', 'Как будто мы навеки были связаны.'],
-        ['Ты знаешь все мои плохие дни,', 'Мои сомненья, тихое смятенье.', 'И всё равно ты рядом. Как огни', 'Родного дома — ты моё спасенье.'],
-        ['Твой смех — как лето посреди зимы,', 'Твоё молчание — как тёплый плед.', 'Куда ни ступим вместе — это «мы»,', 'И лучше этих слов на свете нет.'],
-        ['Спасибо, что ты выбрала меня', 'Тогда, когда я сам себя не знал.', 'Спасибо за тепло и свет огня,', 'Которого нигде я не встречал.'],
-        ['Шестнадцатое августа — тот день,', 'С которого я счастье стал считать.', 'И даже если за окном метель —', 'С тобой в тепле мне нечего желать.'],
-        ['Я не прошу ни золота, ни звёзд,', 'Ни громких слов, ни пышных обещаний.', 'Лишь чтоб ты шла со мною в полный рост', 'Сквозь все года и любые расстояния.'],
-        ['Люблю тебя. Так просто, как дышу,', 'Как к свету тянутся с утра цветы.', 'Я большего у жизни не прошу,', 'Чем просто быть с тобою. Только ты.']
+        ["Я не умею говорить красиво,", "Порой мне трудно чувства передать.", "И я пишу, немного торопливо,", "Все то, что так хочу тебе сказать."],
+        ["Пусть иногда молчу я — но в этой тишине,", "Звучит любовь, сильнее всех речей.", "Звучит простое «Я всегда с тобой»."],
+        ["Ты — мой уют, мой тихий родной home,", "Ты — мой мягкий, теплый рай.", "Ты — мой свет среди обычных серых дней,", "Ты — мой малыш, моя единственная любовь."],
+        ["Бывает, я проснусь — и все не так,", "И портит настроение пустяк.", "Но ты приходишь по утрам ко мне всегда, —", "И хочется дышать, горы покорять."],
+        ["С тобой мне хочется, смеяться, жить,", "Тебя обнять и никуда не отпускать.", "Как хорошо — тебя вот так любить,", "С улыбкой каждый новый день встречать."],
+        ["Ты улыбнешься — тают холода,", "Уходят прочь привычные тревоги.", "И я с тобой отправлюсь хоть куда,", "Даже туда, где нет еще дороги."],
+        ["С тобой любая ноша мне легка,", "С тобой и мир становится добрее.", "И если в моей руке твоя рука,", "Я становлюсь спокойней и смелее."],
+        ["В кино все так красиво и легко —", "Поцеловались, музыка, финал и титры.", "А я б про нас, про чай и молоко", "Еще бы сотню серий наснимал."],
+        ["Про наши вечера и разговоры,", "Про смех до слез и шутки до боли в животе,", "Про наши примирения и споры,", "Про твой родной и нежный взгляд."],
+        ["Ведь счастье прячется в таких моментах,", "В обычных днях, в объятиях твоих,", "В смешных словах и милых комплиментах,", "В одном большом желанье на двоих."],
+        ["Ты знаешь все мои тревоги и сомненья,", "Ты знаешь, как бываю я упрям.", "Спасибо за любовь и за терпенье,", "За то, что веришь мне, когда не верю в себя сам."],
+        ["Ты не боишься бурь и непогоды,", "Не просишь становиться кем-то другим.", "И я хочу, чтоб даже через годы", "Я оставался для тебя родным."],
+        ["Твой смех — как лето посреди зимы,", "А нежный голос как самый теплый плед.", "Пусть мир вокруг меняется, шумит,", "Пусть иногда бывает нам непросто.", "Пока в моей душе любовь звучит,", "Я буду рядом — в радости и в слезах."],
+        ["Спасибо, что ты выбрала меня", "Тогда, когда я сам себя не знал.", "Спасибо за тепло и свет огня,", "Которого нигде я не встречал."],
+        ["Спасибо за заботу и за ласку,", "За то, что учишь верить в чудеса.", "Ты превратила мою жизнь в сказку,", "В которой я влюблен в твои глаза."],
+        ["Шестнадцатое августа. С тех пор,", "Мне слово «мы» дороже всех других.", "В нем наш уют, наш поздний разговор", "И целый мир, один на нас двоих."],
+        ["Пусть годы мчатся, пусть сменяются деньки,", "Пусть за окном и дождь, и снег, и град идет.", "Но этот день, такой простой и светлый,", "Я буду помнить вечно, как закат."],
+        ["Я не прошу ни золота, ни звезд,", "Ни громких слов, ни пышных обещаний.", "Мой самый главный в жизни выбор прост —", "Быть рядом, несмотря на расстоянья."],
+        ["Хочу с тобой встречать рассветы,", "Делиться самым сокровенным,", "Вдвоем искать на все ответы", "И оставаться откровенным."],
+        ["Хочу тебя укрыть от непогоды,", "Беречь твой сон, когда ты устаешь.", "И даже через долгие-долгие годы", "Любить тебя за то, как ты смеешься."],
+        ["Хочу, чтоб мы однажды постарели,", "Седыми стали, но спустя года", "Друг другу так же нежно в глаза смотрели,", "Как в тот далекий август, как тогда."],
+        ["Люблю тебя. Так просто, как дышу,", "Как тянутся к теплу цветы весною.", "Я большего у жизни не прошу,", "Чем каждый день услышать тебя хоть раз."],
+        ["И если в мире все перевернется,", "И если все исчезнет в один миг —", "Моя любовь к тебе не разобьется,", "Она — мой тихий и счастливый крик.", "А ты — моим сокровищем родным."],
+        ["И пусть я не умею говорить красиво,", "Но все же я хочу тебе сказать —", "Спасибо, что со мною ты сегодня тут.", "Спасибо, что позволила себя любить,", "Ты — мое счастье, нежность и покой.", "Люблю тебя Юля"]
       ]
     };
 
@@ -1254,11 +1277,20 @@
       const b = $('#letterBody'); b.appendChild(el('div', 'env rv', '✉'));
       LETTER.forEach((t, i) => { const p = el('p', 'rv', t); p.style.setProperty('--d', (.25 + Math.min(i, 6) * .3) + 's'); b.appendChild(p); });
       const s = el('p', 'sign rv', 'С любовью, твой ♥'); s.style.setProperty('--d', '.4s'); b.appendChild(s);
-      const pb = $('#poemBody'); pb.appendChild(el('div', 'p-ornament rv', '✦ ✦ ✦'));
+      const pb = $('#poemBody'); pb.appendChild(el('div', 'p-ornament rv', '♡'));
       const h = el('h2', 'rv', POEM.title); h.style.setProperty('--d', '.15s'); pb.appendChild(h);
-      const sub = el('div', 'p-sub rv', POEM.sub); sub.style.setProperty('--d', '.3s'); pb.appendChild(sub);
-      POEM.stanzas.forEach(st => { const d = el('div', 'stanza rv'); d.appendChild(el('span', 'mark', '♡')); st.forEach(l => d.appendChild(el('span', '', l))); pb.appendChild(d); });
-      pb.appendChild(el('div', 'p-sign rv', '— твой ♥'));
+      const sub = el('div', 'p-sub rv', POEM.sub); sub.style.setProperty('--d', '.25s'); pb.appendChild(sub);
+      const verses = el('div', 'poem-verses'); pb.appendChild(verses);
+      POEM.stanzas.forEach((st, i) => {
+        const d = el('div', 'stanza rv');
+        const mark = el('span', 'mark', '♡'); mark.setAttribute('aria-hidden', 'true'); d.appendChild(mark);
+        st.forEach((l,j) => {
+          const last = i === POEM.stanzas.length-1 && j === st.length-1;
+          d.appendChild(el('span', last ? 'p-sign' : '', l));
+        });
+        verses.appendChild(d);
+      });
+      const heart = el('div', 'p-final-heart rv', '♥'); heart.setAttribute('aria-hidden', 'true'); pb.appendChild(heart);
     })();
 
     // фразы по кнопке
